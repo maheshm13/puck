@@ -396,7 +396,7 @@ render: ({ sectionStyle }) => {
 }
 ```
 
-### Controls
+### Controls-
 
 | Area | Options |
 | --- | --- |
