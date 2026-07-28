@@ -1,6 +1,6 @@
 import { useFetcher, useLoaderData } from "react-router";
 import type { Data } from "@puckeditor/core";
-import { Puck, Render } from "@puckeditor/core";
+import { Puck, Render, blocksPlugin, outlinePlugin } from "@puckeditor/core";
 import { createAiPlugin } from "@puckeditor/plugin-ai";
 
 import type { Route } from "./+types/puck-splat";
@@ -67,6 +67,9 @@ const aiPlugin = createAiPlugin({
   defaultMode: "design",
 });
 
+// Place the ai plugin in the first position in the side nav.
+const plugins = [aiPlugin, blocksPlugin(), outlinePlugin()];
+
 function Editor() {
   const loaderData = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
@@ -76,7 +79,7 @@ function Editor() {
       <link rel="stylesheet" href={editorStyles} id="puck-css" />
       <link rel="stylesheet" href={pluginStyles} id="puck-plugin-ai-css" />
       <Puck
-        plugins={[aiPlugin]}
+        plugins={plugins}
         config={config}
         data={loaderData.data}
         onPublish={async (data) => {

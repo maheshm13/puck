@@ -1,7 +1,7 @@
 "use client";
 
 import type { Data } from "@puckeditor/core";
-import { Puck } from "@puckeditor/core";
+import { Puck, blocksPlugin, outlinePlugin } from "@puckeditor/core";
 import { createAiPlugin } from "@puckeditor/plugin-ai";
 
 import config from "../../../puck.config";
@@ -16,10 +16,13 @@ const aiPlugin = createAiPlugin({
   defaultMode: "design",
 });
 
+// Place the ai plugin in the first position in the side nav.
+const plugins = [aiPlugin, blocksPlugin(), outlinePlugin()];
+
 export function Client({ path, data }: { path: string; data: Partial<Data> }) {
   return (
     <Puck
-      plugins={[aiPlugin]}
+      plugins={plugins}
       config={config}
       data={data}
       onPublish={async (data) => {
