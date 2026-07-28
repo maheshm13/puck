@@ -1,0 +1,122 @@
+.BooleanField {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--puck-field-color-surface, var(--puck-color-surface));
+  border: var(--puck-field-border-width, var(--puck-border-width-regular)) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-field-radius, var(--puck-radius-m));
+}
+
+.BooleanField-fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-3);
+  margin: 0;
+  min-width: 0;
+  padding: var(--puck-field-space-surface-y, var(--puck-space-4))
+    var(
+      --puck-field-space-surface-x,
+      calc(
+        var(--puck-space-4) -
+          var(--puck-field-border-width, var(--puck-border-width-regular))
+      )
+    );
+}
+
+.BooleanField-devices {
+  display: grid;
+  gap: var(--puck-space-1);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.BooleanField-device {
+  align-items: center;
+  background: var(--puck-color-surface-muted, var(--puck-color-grey-11));
+  border: var(--puck-border-width-regular) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-radius-s);
+  color: var(--puck-color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  gap: var(--puck-space-1);
+  justify-content: center;
+  padding: var(--puck-space-2) var(--puck-space-1);
+}
+
+.BooleanField-device:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.BooleanField-device--active {
+  background: var(--puck-color-interactive-soft);
+  border-color: var(--puck-color-interactive);
+  color: var(--puck-color-interactive);
+}
+
+.BooleanField-deviceLabel {
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+}
+
+.BooleanField-row {
+  align-items: center;
+  display: flex;
+  gap: var(--puck-space-3);
+  justify-content: space-between;
+}
+
+.BooleanField-rowLabel {
+  color: var(--puck-field-label-color-text, var(--puck-color-text-secondary));
+  font-size: var(--puck-field-label-font-size, var(--puck-font-size-xxs));
+  font-weight: var(
+    --puck-field-label-font-weight,
+    var(--puck-font-weight-semibold)
+  );
+}
+
+.BooleanField-toggle {
+  appearance: none;
+  background: var(--puck-color-grey-08, #94a3b8);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0;
+  position: relative;
+  transition: background-color var(--puck-duration-fast, 120ms) ease;
+  width: 44px;
+}
+
+.BooleanField-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.BooleanField-toggle--on {
+  background: var(--puck-color-interactive, #2563eb);
+}
+
+.BooleanField-toggleThumb {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  height: 18px;
+  left: 3px;
+  position: absolute;
+  top: 3px;
+  transition: transform var(--puck-duration-fast, 120ms) ease;
+  width: 18px;
+}
+
+.BooleanField-toggle--on .BooleanField-toggleThumb {
+  transform: translateX(20px);
+}
+
+.BooleanField-state {
+  color: var(--puck-color-text-muted, #64748b);
+  font-size: var(--puck-font-size-xxs);
+  min-width: 24px;
+}

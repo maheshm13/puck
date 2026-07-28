@@ -17,6 +17,9 @@ const ComponentListItem = ({
   index?: number; // TODO deprecate
 }) => {
   const overrides = useAppStore((s) => s.overrides);
+  const previewImage = useAppStore(
+    (s) => s.config.components[name]?.previewImage
+  );
   const canInsert = useAppStore(
     (s) =>
       s.permissions.getPermissions({
@@ -34,7 +37,12 @@ const ComponentListItem = ({
   }, [overrides]);
 
   return (
-    <Drawer.Item label={label} name={name} isDragDisabled={!canInsert}>
+    <Drawer.Item
+      label={label}
+      name={name}
+      isDragDisabled={!canInsert}
+      previewImage={previewImage}
+    >
       {overrides.componentItem ?? overrides.drawerItem}
     </Drawer.Item>
   );

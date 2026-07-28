@@ -1,0 +1,117 @@
+.SpacingField {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--puck-field-color-surface, var(--puck-color-surface));
+  border: var(--puck-field-border-width, var(--puck-border-width-regular)) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-field-radius, var(--puck-radius-m));
+}
+
+.SpacingField-fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-3);
+  margin: 0;
+  min-width: 0;
+  padding: var(--puck-field-space-surface-y, var(--puck-space-4))
+    var(
+      --puck-field-space-surface-x,
+      calc(
+        var(--puck-space-4) -
+          var(--puck-field-border-width, var(--puck-border-width-regular))
+      )
+    );
+}
+
+.SpacingField-devices {
+  display: grid;
+  gap: var(--puck-space-1);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.SpacingField-device {
+  align-items: center;
+  background: var(--puck-color-surface-muted, var(--puck-color-grey-11));
+  border: var(--puck-border-width-regular) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-radius-s);
+  color: var(--puck-color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  gap: var(--puck-space-1);
+  justify-content: center;
+  padding: var(--puck-space-2) var(--puck-space-1);
+}
+
+.SpacingField-device:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.SpacingField-device--active {
+  background: var(--puck-color-interactive-soft);
+  border-color: var(--puck-color-interactive);
+  color: var(--puck-color-interactive);
+}
+
+.SpacingField-deviceLabel {
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+}
+
+.SpacingField-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-2);
+}
+
+.SpacingField-sectionTitle {
+  color: var(--puck-field-label-color-text, var(--puck-color-text-secondary));
+  font-size: var(--puck-field-label-font-size, var(--puck-font-size-xxs));
+  font-weight: var(
+    --puck-field-label-font-weight,
+    var(--puck-font-weight-semibold)
+  );
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.SpacingField-grid {
+  display: grid;
+  gap: var(--puck-space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.SpacingField-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-1);
+  min-width: 0;
+}
+
+.SpacingField-rowLabel {
+  color: var(--puck-field-label-color-text, var(--puck-color-text-secondary));
+  font-size: var(--puck-font-size-xxs);
+}
+
+.SpacingField-select {
+  position: relative;
+  width: 100%;
+}
+
+.SpacingField-select select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 36px;
+}
+
+.SpacingField-selectIcon {
+  fill: var(--puck-field-color-border, var(--puck-color-border));
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  stroke-width: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}

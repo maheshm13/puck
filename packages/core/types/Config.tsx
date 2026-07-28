@@ -48,6 +48,8 @@ type ComponentConfigInternal<
 > = {
   render: PuckComponent<RenderProps>;
   label?: string;
+  /** Optional preview image shown on hover of the info icon in the Blocks drawer */
+  previewImage?: string;
   defaultProps?: FieldProps;
   fields?: Fields<FieldProps, UserField>;
   permissions?: Partial<Permissions>;
@@ -161,6 +163,24 @@ type Category<ComponentName> = {
   defaultExpanded?: boolean;
 };
 
+export type TypographyConfig = {
+  /** Default font-size minimum in px for `type: "typography"` fields. Default: 1 */
+  fontSizeMin?: number;
+  /** Default font-size maximum in px for `type: "typography"` fields. Default: 90 */
+  fontSizeMax?: number;
+};
+
+export type SpacingConfig = {
+  /** Padding min in px for `type: "spacing"` fields. Default: 0 */
+  paddingMin?: number;
+  /** Padding max in px for `type: "spacing"` fields. Default: 200 */
+  paddingMax?: number;
+  /** Margin min in px for `type: "spacing"` fields. Default: 0 */
+  marginMin?: number;
+  /** Margin max in px for `type: "spacing"` fields. Default: 200 */
+  marginMax?: number;
+};
+
 type ConfigInternal<
   Props extends DefaultComponents = DefaultComponents,
   RootProps extends DefaultComponentProps = DefaultComponentProps,
@@ -182,6 +202,10 @@ type ConfigInternal<
     >;
   };
   root?: RootConfigInternal<RootProps, UserField>;
+  /** Project-wide defaults for `type: "typography"` fields */
+  typography?: TypographyConfig;
+  /** Project-wide defaults for `type: "spacing"` fields */
+  spacing?: SpacingConfig;
 };
 
 // This _deliberately_ casts as any so the user can pass in something that widens the types

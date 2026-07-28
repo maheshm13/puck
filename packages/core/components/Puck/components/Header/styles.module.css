@@ -23,6 +23,44 @@
   }
 }
 
+/* Fills the blank header strip above Blocks / Outline / Audit */
+.PuckHeader-blocksPanelToggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  color: var(--puck-pluginbar-color-text, var(--puck-color-text-secondary));
+  cursor: pointer;
+  display: none;
+  height: 100%;
+  justify-content: center;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  width: 67px;
+  z-index: 1;
+}
+
+@media (min-width: 638px) {
+  .PuckHeader-blocksPanelToggle {
+    display: flex;
+  }
+
+  .PuckHeader--hidePlugins .PuckHeader-blocksPanelToggle {
+    display: none;
+  }
+}
+
+.PuckHeader-blocksPanelToggle:hover {
+  background-color: var(
+    --puck-pluginbar-color-bg-hover,
+    var(--puck-color-interactive-soft)
+  );
+  color: var(--puck-pluginbar-color-text-hover, var(--puck-color-interactive));
+}
+
 .PuckHeader-inner {
   align-items: end;
   display: grid;

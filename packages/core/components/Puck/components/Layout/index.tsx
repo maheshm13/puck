@@ -94,6 +94,9 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
   const rightSideBarVisible = useAppStore(
     (s) => s.state.ui.rightSideBarVisible
   );
+  const pluginRailVisible = useAppStore(
+    (s) => s.state.ui.pluginRailVisible !== false
+  );
 
   const instanceId = useAppStore((s) => s.instanceId);
 
@@ -292,10 +295,13 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
   const maximizeLabel = useMessage("layout-maximize");
   const minimizeLabel = useMessage("layout-minimize");
 
+  // Hide only the Blocks/Outline/Audit icon rail (not the header layout toggles)
+  const hideBlocksRail = !hasLegacySideBarPlugin && !pluginRailVisible;
+
   return (
     <div
       className={`Puck ${getClassName({
-        hidePlugins: hasLegacySideBarPlugin,
+        hidePlugins: hasLegacySideBarPlugin || hideBlocksRail,
       })}`}
       id={instanceId}
       style={{ height, visibility: "hidden" }}
@@ -306,7 +312,8 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
             <FrameProvider>
               <div
                 className={getLayoutClassName({
-                  leftSideBarVisible,
+                  leftSideBarVisible:
+                    pluginRailVisible && leftSideBarVisible,
                   mounted,
                   rightSideBarVisible:
                     !hasDesktopFieldsPlugin && rightSideBarVisible,
@@ -322,41 +329,45 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
                   style={layoutOptions}
                 >
                   <div className={getLayoutClassName("header")}>
-                    <Header hidePlugins={hasLegacySideBarPlugin} />
-                  </div>
-                  <div className={getLayoutClassName("nav")}>
-                    <Nav
-                      items={pluginItems}
-                      mobileActions={
-                        leftSideBarVisible &&
-                        mobilePanelHeightMode === "toggle" && (
-                          <IconButton
-                            type="button"
-                            title={
-                              mobilePanelExpanded
-                                ? minimizeLabel
-                                : maximizeLabel
-                            }
-                            onClick={() => {
-                              setUi({
-                                mobilePanelExpanded: !mobilePanelExpanded,
-                              });
-                            }}
-                          >
-                            {mobilePanelExpanded ? (
-                              <Minimize2 size={21} />
-                            ) : (
-                              <Maximize2 size={21} />
-                            )}
-                          </IconButton>
-                        )
-                      }
+                    <Header
+                      hidePlugins={hasLegacySideBarPlugin || hideBlocksRail}
                     />
                   </div>
+                  {pluginRailVisible && (
+                    <div className={getLayoutClassName("nav")}>
+                      <Nav
+                        items={pluginItems}
+                        mobileActions={
+                          leftSideBarVisible &&
+                          mobilePanelHeightMode === "toggle" && (
+                            <IconButton
+                              type="button"
+                              title={
+                                mobilePanelExpanded
+                                  ? minimizeLabel
+                                  : maximizeLabel
+                              }
+                              onClick={() => {
+                                setUi({
+                                  mobilePanelExpanded: !mobilePanelExpanded,
+                                });
+                              }}
+                            >
+                              {mobilePanelExpanded ? (
+                                <Minimize2 size={21} />
+                              ) : (
+                                <Maximize2 size={21} />
+                              )}
+                            </IconButton>
+                          )
+                        }
+                      />
+                    </div>
+                  )}
                   <Sidebar
                     position="left"
                     sidebarRef={leftSidebarRef}
-                    isVisible={leftSideBarVisible}
+                    isVisible={pluginRailVisible && leftSideBarVisible}
                     onResize={setLeftWidth}
                     onResizeEnd={handleLeftSidebarResizeEnd}
                   >

@@ -25,11 +25,12 @@ const NavItem = ({ label, href }: { label: string; href: string }) => {
 const Header = ({ editMode }: { editMode: boolean }) => (
   <div className={getClassName()}>
     <header className={getClassName("inner")}>
-      <div className={getClassName("logo")}>LOGO</div>
+      <div className={getClassName("logo")}>Page Builder</div>
       <nav className={getClassName("items")}>
-        <NavItem label="Home" href={`${editMode ? "" : "/"}`} />
+        {/* <NavItem label="Home" href={`${editMode ? "" : "/"}`} />
         <NavItem label="Pricing" href={editMode ? "" : "/pricing"} />
-        <NavItem label="About" href={editMode ? "" : "/about"} />
+        <NavItem label="About" href={editMode ? "" : "/about"} /> */}
+        <NavItem label="Documentation" href="/documentation" />
       </nav>
     </header>
   </div>

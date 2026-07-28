@@ -32,6 +32,8 @@ export const defaultDictionary = {
   "drawer-category-collapse": "Collapse {title}",
   "drawer-category-expand": "Expand {title}",
   "drawer-category-other": "Other",
+  "drawer-item-preview": "Preview {name}",
+  "drawer-item-preview-close": "Close preview",
   // Canvas
   "canvas-noconfig": "No configuration for {type}",
   // Fields
@@ -85,6 +87,8 @@ export const defaultDictionary = {
   "plugin-outline": "Outline",
   "plugin-fields": "Fields",
   "plugin-components": "Components",
+  "nav-collapse-leftsidebar": "Hide blocks panel",
+  "nav-expand-leftsidebar": "Show blocks panel",
   // Layout
   "layout-maximize": "maximize",
   "layout-minimize": "minimize",

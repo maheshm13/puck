@@ -73,4 +73,59 @@
   overflow-x: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.DrawerItem-actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--puck-space-2);
+}
+
+.DrawerItem-icon {
+  display: flex;
+}
+
+.DrawerItem-info {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--puck-radius-s);
+  color: var(--puck-color-text-muted);
+  cursor: help;
+  display: flex;
+  flex-shrink: 0;
+  height: 28px;
+  justify-content: center;
+  padding: var(--puck-space-1);
+  width: 28px;
+}
+
+.DrawerItem-info:hover,
+.DrawerItem-info[data-state="open"] {
+  background: var(--puck-color-interactive-soft);
+  color: var(--puck-color-interactive);
+}
+
+.DrawerItem-preview {
+  background: var(--puck-color-surface);
+  border: var(--puck-border-width-regular) solid var(--puck-color-border);
+  border-radius: var(--puck-radius-m);
+  box-shadow: var(--puck-box-shadow-m, 0 8px 24px rgba(0, 0, 0, 0.12));
+  max-width: min(400px, 85vw);
+  overflow: hidden;
+  padding: var(--puck-space-2);
+  z-index: 1000;
+}
+
+.DrawerItem-previewImage {
+  display: block;
+  height: auto;
+  max-height: 280px;
+  max-width: 100%;
+  min-width: 280px;
+  object-fit: contain;
+  width: auto;
 }

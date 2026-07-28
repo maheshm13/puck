@@ -18,6 +18,10 @@ import {
   DefaultField,
   TextareaField,
   RichtextField,
+  TypographyField,
+  SpacingField,
+  BooleanField,
+  SurfaceField,
 } from "./fields";
 import { ObjectField } from "./fields/ObjectField";
 import { useAppStore } from "../../store";
@@ -58,6 +62,10 @@ const defaultFields = {
   text: DefaultField,
   number: DefaultField,
   richtext: RichtextField,
+  typography: TypographyField,
+  spacing: SpacingField,
+  boolean: BooleanField,
+  surface: SurfaceField,
 };
 
 function AutoFieldInternal<
@@ -95,6 +103,10 @@ function AutoFieldInternal<
       text: overrides.fieldTypes?.text || defaultFields.text,
       number: overrides.fieldTypes?.number || defaultFields.number,
       richtext: overrides.fieldTypes?.richtext || defaultFields.richtext,
+      typography: overrides.fieldTypes?.typography || defaultFields.typography,
+      spacing: overrides.fieldTypes?.spacing || defaultFields.spacing,
+      boolean: overrides.fieldTypes?.boolean || defaultFields.boolean,
+      surface: overrides.fieldTypes?.surface || defaultFields.surface,
     }),
     [overrides]
   );

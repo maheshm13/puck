@@ -4,16 +4,26 @@ import styles from "./styles.module.css";
 import { getClassNameFactory } from "@/core/lib";
 import { Button } from "@/core/components/Button";
 import { Section } from "../../components/Section";
-import { PuckComponent, RichText, Slot } from "@/core/types";
+import { PuckComponent, RichText, Slot, BooleanValue, SpacingValue, SurfaceValue, TypographyValue } from "@/core/types";
+import { useTypographyStyle } from "@/core/lib/typography";
+import { useSpacingStyle } from "@/core/lib/spacing";
+import { useBooleanValue } from "@/core/lib/boolean";
+import { useSurfaceStyle } from "@/core/lib/surface";
 
 const getClassName = getClassNameFactory("Hero", styles);
 
 export type HeroProps = {
   quote?: { index: number; label: string };
   title: string | ReactNode;
+  titleStyle?: TypographyValue;
+  subtitle?: string;
+  subtitleStyle?: TypographyValue;
+  showSubtitle?: BooleanValue;
   description: RichText;
   align?: string;
   padding: string;
+  sectionSpacing?: SpacingValue;
+  sectionStyle?: SurfaceValue;
   image?: {
     content?: Slot;
     mode?: "inline" | "background" | "custom";
@@ -29,12 +39,24 @@ export type HeroProps = {
 export const Hero: PuckComponent<HeroProps> = ({
   align,
   title,
+  titleStyle,
+  subtitle,
+  subtitleStyle,
+  showSubtitle,
   description,
   buttons,
   padding,
+  sectionSpacing,
+  sectionStyle,
   image,
   puck,
 }) => {
+  const resolvedTitleStyle = useTypographyStyle(titleStyle);
+  const resolvedSubtitleStyle = useTypographyStyle(subtitleStyle);
+  const resolvedSectionSpacing = useSpacingStyle(sectionSpacing);
+  const resolvedSectionStyle = useSurfaceStyle(sectionStyle);
+  const isSubtitleVisible = useBooleanValue(showSubtitle);
+
   return (
     <Section
       className={getClassName({
@@ -42,7 +64,12 @@ export const Hero: PuckComponent<HeroProps> = ({
         center: align === "center",
         hasImageBackground: image?.mode === "background",
       })}
-      style={{ paddingTop: padding, paddingBottom: padding }}
+      style={{
+        paddingTop: padding,
+        paddingBottom: padding,
+        ...resolvedSectionSpacing,
+        ...resolvedSectionStyle,
+      }}
     >
       {image?.mode === "background" && (
         <>
@@ -59,7 +86,14 @@ export const Hero: PuckComponent<HeroProps> = ({
 
       <div className={getClassName("inner")}>
         <div className={getClassName("content")}>
-          <h1>{title}</h1>
+          <h1 className={getClassName("title")} style={resolvedTitleStyle}>
+            {title}
+          </h1>
+          {isSubtitleVisible && subtitle ? (
+            <p className={getClassName("subheading")} style={resolvedSubtitleStyle}>
+              {subtitle}
+            </p>
+          ) : null}
           <div className={getClassName("subtitle")}>{description}</div>
           <div className={getClassName("actions")}>
             {buttons.map((button, i) => (

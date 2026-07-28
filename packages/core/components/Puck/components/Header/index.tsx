@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { useAppStore, useAppStoreApi } from "../../../../store";
 import {
   ChevronDown,
+  ChevronLeft,
   ChevronUp,
   Globe,
   PanelLeft,
@@ -106,14 +107,31 @@ const HeaderInner = <
   const rightSideBarVisible = useAppStore(
     (s) => s.state.ui.rightSideBarVisible
   );
+  const pluginRailVisible = useAppStore(
+    (s) => s.state.ui.pluginRailVisible !== false
+  );
 
   const toggleSidebars = useCallback(
     (sidebar: "left" | "right") => {
       const widerViewport = window.matchMedia("(min-width: 638px)").matches;
-      const sideBarVisible =
-        sidebar === "left" ? leftSideBarVisible : rightSideBarVisible;
       const oppositeSideBar =
         sidebar === "left" ? "rightSideBarVisible" : "leftSideBarVisible";
+
+      // Layout button restores the Blocks rail if the arrow hid it
+      if (sidebar === "left" && !pluginRailVisible) {
+        dispatch({
+          type: "setUi",
+          ui: {
+            pluginRailVisible: true,
+            leftSideBarVisible: true,
+            ...(!widerViewport ? { rightSideBarVisible: false } : {}),
+          },
+        });
+        return;
+      }
+
+      const sideBarVisible =
+        sidebar === "left" ? leftSideBarVisible : rightSideBarVisible;
 
       dispatch({
         type: "setUi",
@@ -123,14 +141,26 @@ const HeaderInner = <
         },
       });
     },
-    [dispatch, leftSideBarVisible, rightSideBarVisible]
+    [dispatch, leftSideBarVisible, rightSideBarVisible, pluginRailVisible]
   );
+
+  // Arrow: hide only the Blocks/Outline/Audit rail (screenshot panel)
+  const hideBlocksPanel = () => {
+    dispatch({
+      type: "setUi",
+      ui: {
+        pluginRailVisible: false,
+        leftSideBarVisible: false,
+      },
+    });
+  };
 
   const publishLabel = useMessage("header-publish");
   const pageLabel = useMessage("label-page");
   const toggleLeftLabel = useMessage("header-toggle-leftsidebar");
   const toggleRightLabel = useMessage("header-toggle-rightsidebar");
   const toggleMenuLabel = useMessage("header-toggle-menubar");
+  const collapseBlocksLabel = useMessage("nav-collapse-leftsidebar");
 
   return (
     <CustomHeader
@@ -140,6 +170,7 @@ const HeaderInner = <
             <Button
               onClick={() => {
                 const data = appStore.getState().state.data;
+                console.log("Puck publish data structure:", data);
                 onPublish && onPublish(data as G["UserData"]);
               }}
               icon={<Globe size="14px" />}
@@ -157,6 +188,17 @@ const HeaderInner = <
           hidePlugins,
         })}
       >
+        {!hidePlugins && pluginRailVisible && (
+          <button
+            type="button"
+            className={getClassName("blocksPanelToggle")}
+            title={collapseBlocksLabel}
+            aria-label={collapseBlocksLabel}
+            onClick={hideBlocksPanel}
+          >
+            <ChevronLeft size={16} />
+          </button>
+        )}
         <div className={getClassName("inner")}>
           <div className={getClassName("toggle")}>
             <div className={getClassName("leftSideBarToggle")}>
@@ -219,6 +261,7 @@ const HeaderInner = <
                     onClick={() => {
                       const data = appStore.getState().state
                         .data as G["UserData"];
+                      console.log("Puck publish data structure:", data);
                       onPublish && onPublish(data);
                     }}
                     icon={<Globe size="14px" />}

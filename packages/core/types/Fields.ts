@@ -173,6 +173,102 @@ export interface SlotField extends BaseField {
   disallow?: string[];
 }
 
+export type TypographyStyles = {
+  color?: string;
+  fontSize?: string;
+  fontWeight?: string;
+  textDecoration?: string;
+  textAlign?: string;
+  textTransform?: string;
+};
+
+/** Responsive typography value (`web` / `tablet` / `mobile`). */
+export type TypographyValue = {
+  web?: TypographyStyles;
+  tablet?: TypographyStyles;
+  mobile?: TypographyStyles;
+};
+
+export interface TypographyField extends BaseField {
+  type: "typography";
+  /** Override config / default font-size minimum (px). Default: 1 */
+  fontSizeMin?: number;
+  /** Override config / default font-size maximum (px). Default: 90 */
+  fontSizeMax?: number;
+}
+
+export type SpacingBox = {
+  top?: string;
+  right?: string;
+  bottom?: string;
+  left?: string;
+};
+
+export type SpacingStyles = {
+  padding?: SpacingBox;
+  margin?: SpacingBox;
+};
+
+/** Responsive spacing value (`web` / `tablet` / `mobile`). */
+export type SpacingValue = {
+  web?: SpacingStyles;
+  tablet?: SpacingStyles;
+  mobile?: SpacingStyles;
+};
+
+export interface SpacingField extends BaseField {
+  type: "spacing";
+  /** Padding min in px. Default: 0 */
+  paddingMin?: number;
+  /** Padding max in px. Default: 200 */
+  paddingMax?: number;
+  /** Margin min in px. Default: 0 */
+  marginMin?: number;
+  /** Margin max in px. Default: 200 */
+  marginMax?: number;
+}
+
+/** Responsive boolean value (`web` / `mobile` only — no tablet). */
+export type BooleanValue = {
+  web?: boolean;
+  mobile?: boolean;
+};
+
+export interface BooleanField extends BaseField {
+  type: "boolean";
+}
+
+export type SurfaceStyles = {
+  backgroundType?: "solid" | "gradient";
+  backgroundColor?: string;
+  gradientFrom?: string;
+  gradientTo?: string;
+  gradientDirection?: string;
+  borderWidth?: string;
+  borderStyle?: string;
+  borderColor?: string;
+  borderRadius?: string;
+};
+
+/** Responsive surface value (`web` / `tablet` / `mobile`). */
+export type SurfaceValue = {
+  web?: SurfaceStyles;
+  tablet?: SurfaceStyles;
+  mobile?: SurfaceStyles;
+};
+
+export interface SurfaceField extends BaseField {
+  type: "surface";
+  /** Border width min in px. Default: 0 */
+  borderWidthMin?: number;
+  /** Border width max in px. Default: 20 */
+  borderWidthMax?: number;
+  /** Border radius min in px. Default: 0 */
+  borderRadiusMin?: number;
+  /** Border radius max in px. Default: 100 */
+  borderRadiusMax?: number;
+}
+
 export type Field<ValueType = any, UserField extends {} = {}> =
   | TextField
   | RichtextField
@@ -188,7 +284,11 @@ export type Field<ValueType = any, UserField extends {} = {}> =
   | ExternalField<ValueType>
   | ExternalFieldWithAdaptor<ValueType>
   | CustomField<ValueType>
-  | SlotField;
+  | SlotField
+  | TypographyField
+  | SpacingField
+  | BooleanField
+  | SurfaceField;
 
 export type Fields<
   ComponentProps extends DefaultComponentProps = DefaultComponentProps,

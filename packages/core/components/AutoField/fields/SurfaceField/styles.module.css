@@ -1,0 +1,181 @@
+.SurfaceField {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--puck-field-color-surface, var(--puck-color-surface));
+  border: var(--puck-field-border-width, var(--puck-border-width-regular)) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-field-radius, var(--puck-radius-m));
+}
+
+.SurfaceField-fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-3);
+  margin: 0;
+  min-width: 0;
+  padding: var(--puck-field-space-surface-y, var(--puck-space-4))
+    var(
+      --puck-field-space-surface-x,
+      calc(
+        var(--puck-space-4) -
+          var(--puck-field-border-width, var(--puck-border-width-regular))
+      )
+    );
+}
+
+.SurfaceField-devices {
+  display: grid;
+  gap: var(--puck-space-1);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.SurfaceField-device {
+  align-items: center;
+  background: var(--puck-color-surface-muted, var(--puck-color-grey-11));
+  border: var(--puck-border-width-regular) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-radius-s);
+  color: var(--puck-color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  gap: var(--puck-space-1);
+  justify-content: center;
+  padding: var(--puck-space-2) var(--puck-space-1);
+}
+
+.SurfaceField-device:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.SurfaceField-device--active {
+  background: var(--puck-color-interactive-soft);
+  border-color: var(--puck-color-interactive);
+  color: var(--puck-color-interactive);
+}
+
+.SurfaceField-deviceLabel {
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+}
+
+.SurfaceField-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-2);
+}
+
+.SurfaceField-sectionTitle {
+  color: var(--puck-field-label-color-text, var(--puck-color-text-secondary));
+  font-size: var(--puck-field-label-font-size, var(--puck-font-size-xxs));
+  font-weight: var(
+    --puck-field-label-font-weight,
+    var(--puck-font-weight-semibold)
+  );
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.SurfaceField-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--puck-space-1);
+  min-width: 0;
+}
+
+.SurfaceField-rowLabel {
+  color: var(--puck-field-label-color-text, var(--puck-color-text-secondary));
+  font-size: var(--puck-font-size-xxs);
+}
+
+.SurfaceField-colorRow {
+  align-items: center;
+  display: flex;
+  gap: var(--puck-space-2);
+}
+
+.SurfaceField-colorSwatch {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--puck-field-color-bg, var(--puck-color-surface));
+  border: var(--puck-field-border-width, var(--puck-border-width-regular)) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-field-radius, var(--puck-radius-m));
+  box-sizing: border-box;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 2px;
+  width: 36px;
+}
+
+.SurfaceField-colorSwatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.SurfaceField-colorSwatch::-webkit-color-swatch,
+.SurfaceField-colorSwatch::-moz-color-swatch {
+  border: none;
+  border-radius: calc(var(--puck-radius-m) - 2px);
+}
+
+.SurfaceField-colorSwatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.SurfaceField-hexInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.SurfaceField-select {
+  position: relative;
+  width: 100%;
+}
+
+.SurfaceField-select select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 36px;
+}
+
+.SurfaceField-selectIcon {
+  fill: var(--puck-field-color-border, var(--puck-color-border));
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  stroke-width: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.SurfaceField-typeTabs {
+  display: grid;
+  gap: var(--puck-space-1);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.SurfaceField-typeTab {
+  background: var(--puck-color-surface-muted, var(--puck-color-grey-11));
+  border: var(--puck-border-width-regular) solid
+    var(--puck-field-color-border, var(--puck-color-border));
+  border-radius: var(--puck-radius-s);
+  color: var(--puck-color-text-secondary);
+  cursor: pointer;
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+  padding: var(--puck-space-2);
+}
+
+.SurfaceField-typeTab:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.SurfaceField-typeTab--active {
+  background: var(--puck-color-interactive-soft);
+  border-color: var(--puck-color-interactive);
+  color: var(--puck-color-interactive);
+}

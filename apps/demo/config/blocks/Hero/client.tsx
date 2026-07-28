@@ -16,6 +16,9 @@ export const Hero: ComponentConfig<{
     };
   };
 }> = {
+  label: "Hero",
+  previewImage:
+    "https://storage.googleapis.com/trulyfree-staging/FileData/0/0/1785151573496.png",
   fields: {
     quote: {
       type: "external",
@@ -82,6 +85,23 @@ export const Hero: ComponentConfig<{
       getItemSummary: (item) => item.label,
     },
     title: { type: "text", contentEditable: true },
+    titleStyle: {
+      type: "typography",
+      label: "Title style",
+    },
+    subtitle: {
+      type: "text",
+      label: "Subtitle",
+      contentEditable: true,
+    },
+    subtitleStyle: {
+      type: "typography",
+      label: "Subtitle style",
+    },
+    showSubtitle: {
+      type: "boolean",
+      label: "Show subtitle",
+    },
     description: {
       ...heroRenderFields.description,
       contentEditable: true,
@@ -172,13 +192,127 @@ export const Hero: ComponentConfig<{
       },
     },
     padding: { type: "userField", option: true },
+    sectionSpacing: {
+      type: "spacing",
+      label: "Section spacing",
+    },
+    sectionStyle: {
+      type: "surface",
+      label: "Section style",
+    },
   },
   defaultProps: {
     title: "Hero",
+    titleStyle: {
+      web: {
+        color: "#111827",
+        fontSize: "48px",
+        fontWeight: "700",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+      tablet: {
+        color: "#111827",
+        fontSize: "36px",
+        fontWeight: "700",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+      mobile: {
+        color: "#111827",
+        fontSize: "28px",
+        fontWeight: "700",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+    },
+    subtitle: "Subtitle",
+    showSubtitle: {
+      web: true,
+      mobile: true,
+    },
+    subtitleStyle: {
+      web: {
+        color: "#737b8c",
+        fontSize: "20px",
+        fontWeight: "400",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+      tablet: {
+        color: "#737b8c",
+        fontSize: "18px",
+        fontWeight: "400",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+      mobile: {
+        color: "#737b8c",
+        fontSize: "16px",
+        fontWeight: "400",
+        textDecoration: "none",
+        textAlign: "left",
+        textTransform: "none",
+      },
+    },
     align: "left",
     description: "<p>Description</p>",
     buttons: [{ label: "Learn more", href: "#" }],
     padding: "64px",
+    sectionSpacing: {
+      web: {
+        padding: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+        margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+      },
+      tablet: {
+        padding: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+        margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+      },
+      mobile: {
+        padding: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+        margin: { top: "0px", right: "0px", bottom: "0px", left: "0px" },
+      },
+    },
+    sectionStyle: {
+      web: {
+        backgroundType: "solid",
+        backgroundColor: "#ffffff",
+        gradientFrom: "#ffffff",
+        gradientTo: "#e5e7eb",
+        gradientDirection: "to bottom",
+        borderWidth: "0px",
+        borderStyle: "none",
+        borderColor: "#e5e7eb",
+        borderRadius: "0px",
+      },
+      tablet: {
+        backgroundType: "solid",
+        backgroundColor: "#ffffff",
+        gradientFrom: "#ffffff",
+        gradientTo: "#e5e7eb",
+        gradientDirection: "to bottom",
+        borderWidth: "0px",
+        borderStyle: "none",
+        borderColor: "#e5e7eb",
+        borderRadius: "0px",
+      },
+      mobile: {
+        backgroundType: "solid",
+        backgroundColor: "#ffffff",
+        gradientFrom: "#ffffff",
+        gradientTo: "#e5e7eb",
+        gradientDirection: "to bottom",
+        borderWidth: "0px",
+        borderStyle: "none",
+        borderColor: "#e5e7eb",
+        borderRadius: "0px",
+      },
+    },
   },
   /**
    * The resolveData method allows us to modify component data after being

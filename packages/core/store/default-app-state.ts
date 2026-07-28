@@ -6,6 +6,7 @@ export const defaultAppState: PrivateAppState = {
   ui: {
     leftSideBarVisible: true,
     rightSideBarVisible: true,
+    pluginRailVisible: true,
     arrayState: {},
     itemSelector: null,
     componentList: {},

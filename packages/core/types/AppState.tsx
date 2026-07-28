@@ -13,6 +13,8 @@ export type ArrayState = { items: ItemWithId[]; openId: string };
 export type UiState = {
   leftSideBarVisible: boolean;
   rightSideBarVisible: boolean;
+  /** Plugin icon rail (Blocks / Outline / Audit). Arrow toggles this. */
+  pluginRailVisible?: boolean;
   leftSideBarWidth?: number | null;
   rightSideBarWidth?: number | null;
   mobilePanelExpanded?: boolean;

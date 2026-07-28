@@ -32,16 +32,15 @@
   }
 }
 
-.Hero h1 {
+.Hero-title {
   line-height: 1.1;
-  font-size: 48px;
   margin: 0;
+  width: 100%;
 }
 
-@media (min-width: 768px) {
-  .Hero h1 {
-    font-size: 64px;
-  }
+.Hero-subheading {
+  margin: 12px 0 0;
+  width: 100%;
 }
 
 .Hero-subtitle {
