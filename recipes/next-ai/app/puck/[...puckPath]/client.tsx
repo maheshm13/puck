@@ -12,6 +12,8 @@ const aiPlugin = createAiPlugin({
   designMode: {
     visible: true,
   },
+  // Select design mode by default.
+  defaultMode: "design",
 });
 
 export function Client({ path, data }: { path: string; data: Partial<Data> }) {

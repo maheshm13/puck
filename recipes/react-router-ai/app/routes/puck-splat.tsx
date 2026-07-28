@@ -63,6 +63,8 @@ const aiPlugin = createAiPlugin({
   designMode: {
     visible: true,
   },
+  // Select design mode by default.
+  defaultMode: "design",
 });
 
 function Editor() {
