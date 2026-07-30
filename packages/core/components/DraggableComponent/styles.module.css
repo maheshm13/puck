@@ -112,3 +112,24 @@
   height: var(--puck-actionbar-action-size, var(--puck-icon-size-s));
   width: var(--puck-actionbar-action-size, var(--puck-icon-size-s));
 }
+
+/*
+ * Part overlay — a dashed inner outline distinguishing the drilled-into region of a
+ * component from the solid outline of the component itself.
+ */
+
+.DraggableComponentPart {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  z-index: 1;
+  outline: var(--puck-border-width-focus) dashed
+    var(--puck-color-selection-border);
+  outline-offset: calc(var(--puck-border-width-focus) * -1);
+  background: var(--puck-color-selection-bg);
+}
+
+.DraggableComponentPart--isHover {
+  background: transparent;
+  outline-color: var(--puck-color-interactive);
+}

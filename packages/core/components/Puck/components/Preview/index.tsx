@@ -1,7 +1,7 @@
 import { DropZoneEditPure, DropZonePure } from "../../../DropZone";
 import { rootDroppableId } from "../../../../lib/root-droppable-id";
 import { RefObject, useEffect, useRef, useMemo, memo } from "react";
-import { useAppStore } from "../../../../store";
+import { useAppStore, useAppStoreApi } from "../../../../store";
 import AutoFrame, { autoFrameContext } from "../../../AutoFrame";
 import styles from "./styles.module.css";
 import { getClassNameFactory } from "../../../../lib";
@@ -10,6 +10,13 @@ import { Render } from "../../../Render";
 import { BubbledPointerEvent } from "../../../../lib/bubble-pointer-event";
 import { useSlots } from "../../../../lib/use-slots";
 import { useRichtextProps } from "../../../RichTextEditor/lib/use-richtext-props";
+import {
+  COMPONENT_ATTR,
+  editorPart,
+  findPartId,
+  lastClickedPart,
+} from "../../../../lib/parts";
+import { getSelectorForId } from "../../../../lib/get-selector-for-id";
 
 const getClassName = getClassNameFactory("PuckPreview", styles);
 
@@ -66,6 +73,71 @@ const useBubbleIframeEvents = (ref: RefObject<HTMLIFrameElement | null>) => {
       };
     }
   }, [status]);
+};
+
+/**
+ * Resolves which part of a component was clicked on the canvas.
+ *
+ * This has to live on the canvas *document*, in the capture phase. React attaches its
+ * own listeners to the root container and simulates capture/bubble from there, so an
+ * inline-editable field calling `stopPropagation()` inside `onClickCapture` halts the
+ * native event at the root container — before it can reach any listener on the component
+ * itself. The document sits above the root container, so it is the only position that
+ * reliably sees every canvas click.
+ *
+ * Resolving from `closest()` also means the innermost component always wins, so clicking
+ * a component nested in a slot selects that component rather than a part of its parent.
+ */
+const useCanvasPartSelection = (ref: RefObject<HTMLIFrameElement | null>) => {
+  const status = useAppStore((s) => s.status);
+  const iframeEnabled = useAppStore((s) => s.iframe.enabled);
+  const dispatch = useAppStore((s) => s.dispatch);
+  const appStore = useAppStoreApi();
+
+  useEffect(() => {
+    if (status !== "READY") return;
+
+    const doc = iframeEnabled
+      ? ref.current?.contentDocument
+      : ref.current?.ownerDocument;
+
+    if (!doc) return;
+
+    const onClickCapture = (e: Event) => {
+      const { state } = appStore.getState();
+
+      lastClickedPart.current = null;
+
+      // Parts are an editing affordance, and a drag never produces a click
+      if (state.ui.previewMode !== "edit" || state.ui.isDragging) return;
+
+      const target = e.target as Element | null;
+      const componentEl = target?.closest?.(`[${COMPONENT_ATTR}]`);
+
+      if (!target || !componentEl) return;
+
+      const componentId = componentEl.getAttribute(COMPONENT_ATTR);
+      const partId = findPartId(target, componentEl);
+
+      lastClickedPart.current = partId;
+
+      // Select the component and the part together. Setting the part on its own would
+      // let the reducer treat it as stale when the component selection then changes.
+      dispatch({
+        type: "setUi",
+        ui: {
+          itemSelector: componentId
+            ? getSelectorForId(state, componentId)
+            : state.ui.itemSelector,
+          selectedPart: partId,
+        },
+      });
+    };
+
+    doc.addEventListener("click", onClickCapture, true);
+
+    return () => doc.removeEventListener("click", onClickCapture, true);
+  }, [status, iframeEnabled, dispatch, appStore]);
 };
 
 const usePreviewModeAttribute = (ref: RefObject<HTMLIFrameElement | null>) => {
@@ -126,6 +198,7 @@ export const Preview = ({ id = "puck-preview" }: { id?: string }) => {
   const ref = useRef<HTMLIFrameElement>(null);
 
   useBubbleIframeEvents(ref);
+  useCanvasPartSelection(ref);
   usePreviewModeAttribute(ref);
 
   const inner = !renderData ? (
@@ -137,6 +210,7 @@ export const Preview = ({ id = "puck-preview" }: { id?: string }) => {
         isEditing: true,
         dragRef: null,
         metadata,
+        part: editorPart,
       }}
       editMode={true} // DEPRECATED
     >

@@ -1,11 +1,9 @@
 {
-  "name": "@puckeditor/core",
-  "version": "0.22.2",
-  "description": "The open-source visual editor for React",
-  "author": "Chris Villa <chris@puckeditor.com>",
-  "repository": "puckeditor/puck",
-  "bugs": "https://github.com/puckeditor/puck/issues",
-  "homepage": "https://puckeditor.com",
+  "name": "appscrip-page-builder-core",
+  "version": "0.1.0",
+  "description": "The open-source visual editor for React (Appscrip fork)",
+  "repository": "maheshm13/puck",
+  "bugs": "https://github.com/maheshm13/puck/issues",
   "keywords": [
     "puck",
     "visual",

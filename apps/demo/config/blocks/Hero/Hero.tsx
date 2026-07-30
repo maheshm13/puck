@@ -78,6 +78,7 @@ export const Hero: PuckComponent<HeroProps> = ({
             style={{
               backgroundImage: `url("${image?.url}")`,
             }}
+            {...puck.part("image")}
           ></div>
 
           <div className={getClassName("imageOverlay")}></div>
@@ -86,15 +87,25 @@ export const Hero: PuckComponent<HeroProps> = ({
 
       <div className={getClassName("inner")}>
         <div className={getClassName("content")}>
-          <h1 className={getClassName("title")} style={resolvedTitleStyle}>
+          <h1
+            className={getClassName("title")}
+            style={resolvedTitleStyle}
+            {...puck.part("heading")}
+          >
             {title}
           </h1>
           {isSubtitleVisible && subtitle ? (
-            <p className={getClassName("subheading")} style={resolvedSubtitleStyle}>
+            <p
+              className={getClassName("subheading")}
+              style={resolvedSubtitleStyle}
+              {...puck.part("subtitle")}
+            >
               {subtitle}
             </p>
           ) : null}
-          <div className={getClassName("subtitle")}>{description}</div>
+          <div className={getClassName("subtitle")} {...puck.part("body")}>
+            {description}
+          </div>
           <div className={getClassName("actions")}>
             {buttons.map((button, i) => (
               <Button
@@ -103,6 +114,7 @@ export const Hero: PuckComponent<HeroProps> = ({
                 variant={button.variant}
                 size="large"
                 tabIndex={puck.isEditing ? -1 : undefined}
+                {...puck.part("buttons", i)}
               >
                 {button.label}
               </Button>
@@ -122,6 +134,7 @@ export const Hero: PuckComponent<HeroProps> = ({
               marginLeft: "auto",
               width: "100%",
             }}
+            {...puck.part("image")}
           />
         )}
 

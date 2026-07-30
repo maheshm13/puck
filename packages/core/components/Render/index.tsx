@@ -12,6 +12,7 @@ import React, { useMemo } from "react";
 import { SlotRender } from "../SlotRender";
 import { DropZoneContext } from "../DropZone/context";
 import { useRichtextProps } from "../RichTextEditor/lib/use-richtext-props";
+import { noopPart } from "../../lib/parts";
 
 export const renderContext = React.createContext<{
   config: Config;
@@ -55,6 +56,7 @@ export function Render<
       isEditing: false,
       dragRef: null,
       metadata: metadata,
+      part: noopPart,
     },
     title,
     editMode: false,

@@ -38,11 +38,27 @@ import { LoadedRichTextMenu } from "../RichTextMenu";
 import type { NodeHandle } from "../../store/slices/nodes";
 import { assignRefs } from "../../lib/assign-refs";
 import { useMessage } from "../../lib/use-message";
+import {
+  findPartElement,
+  findPartId,
+  findPartIdsInComponent,
+  lastClickedPart,
+  parsePartId,
+} from "../../lib/parts";
 
 const getClassName = getClassNameFactory("DraggableComponent", styles);
+const getPartClassName = getClassNameFactory(
+  "DraggableComponentPart",
+  styles
+);
 
 const DEBUG = false;
 const MEASURE_EVERY_MS = 100; // 10fps
+
+// DEV only: `<componentType>:<partName>` keys, so the unmarked-part warning stays quiet
+// for parts that render conditionally, and never repeats itself.
+const partsEverMarked = new Set<string>();
+const partsWarned = new Set<string>();
 
 // Magic numbers are used to position actions overlay 8px from top of component, bottom of component (when sticky scrolling) and side of preview
 const space = 8;
@@ -272,59 +288,66 @@ export const DraggableComponent = ({
     );
   }, [iframe.enabled]);
 
-  const getStyle = useCallback(() => {
-    if (!ref.current) return;
+  const getStyleFor = useCallback(
+    (el: HTMLElement | null | undefined) => {
+      if (!el) return;
 
-    const el = ref.current!;
-    const rect = el.getBoundingClientRect();
-    const portalContainerEl = iframe.enabled
-      ? null
-      : el.closest<HTMLElement>("[data-puck-preview]");
+      const rect = el.getBoundingClientRect();
+      const portalContainerEl = iframe.enabled
+        ? null
+        : el.closest<HTMLElement>("[data-puck-preview]");
 
-    const targetIsFixed = (() => {
-      let node: HTMLElement | null = el;
+      const targetIsFixed = (() => {
+        let node: HTMLElement | null = el;
 
-      while (node && node !== document.documentElement) {
-        if (getComputedStyle(node).position === "fixed") {
-          return true;
+        while (node && node !== document.documentElement) {
+          if (getComputedStyle(node).position === "fixed") {
+            return true;
+          }
+          node = node.parentElement;
         }
-        node = node.parentElement;
-      }
 
-      return false;
-    })();
+        return false;
+      })();
 
-    const portalContainerRect = portalContainerEl?.getBoundingClientRect();
-    const portalScroll = portalContainerEl
-      ? getDeepScrollPosition(portalContainerEl)
-      : { x: 0, y: 0 };
-    const deepScrollPosition = targetIsFixed
-      ? { x: 0, y: 0 }
-      : getDeepScrollPosition(el);
+      const portalContainerRect = portalContainerEl?.getBoundingClientRect();
+      const portalScroll = portalContainerEl
+        ? getDeepScrollPosition(portalContainerEl)
+        : { x: 0, y: 0 };
+      const deepScrollPosition = targetIsFixed
+        ? { x: 0, y: 0 }
+        : getDeepScrollPosition(el);
 
-    const scroll = targetIsFixed
-      ? { x: 0, y: 0 }
-      : {
-          x:
-            deepScrollPosition.x -
-            portalScroll.x -
-            (portalContainerRect?.left ?? 0),
-          y:
-            deepScrollPosition.y -
-            portalScroll.y -
-            (portalContainerRect?.top ?? 0),
-        };
+      const scroll = targetIsFixed
+        ? { x: 0, y: 0 }
+        : {
+            x:
+              deepScrollPosition.x -
+              portalScroll.x -
+              (portalContainerRect?.left ?? 0),
+            y:
+              deepScrollPosition.y -
+              portalScroll.y -
+              (portalContainerRect?.top ?? 0),
+          };
 
-    const style: CSSProperties = {
-      left: `${rect.left + scroll.x}px`,
-      top: `${rect.top + scroll.y}px`,
-      height: `${rect.height}px`,
-      width: `${rect.width}px`,
-      position: targetIsFixed ? "fixed" : undefined,
-    };
+      const style: CSSProperties = {
+        left: `${rect.left + scroll.x}px`,
+        top: `${rect.top + scroll.y}px`,
+        height: `${rect.height}px`,
+        width: `${rect.width}px`,
+        position: targetIsFixed ? "fixed" : undefined,
+      };
 
-    return style;
-  }, [iframe.enabled]);
+      return style;
+    },
+    [iframe.enabled]
+  );
+
+  const getStyle = useCallback(
+    () => getStyleFor(ref.current),
+    [getStyleFor]
+  );
 
   const [style, setStyle] = useState<CSSProperties>();
   const lastRectRef = useRef<DOMRectReadOnly | null>(null);
@@ -332,13 +355,31 @@ export const DraggableComponent = ({
   // PERFORMANCE: coalesce multiple triggers into a single rAF'd sync
   const syncRafRef = useRef<number | null>(null);
 
+  const [partStyle, setPartStyle] = useState<CSSProperties>();
+
+  // Read through a ref so the part being outlined can change without rebuilding `sync`,
+  // which the scroll/resize/observer plumbing all depends on.
+  const activePartRef = useRef<string | null>(null);
+
+  const syncPart = useCallback(() => {
+    const activePart = activePartRef.current;
+
+    if (!activePart || !ref.current) {
+      setPartStyle(undefined);
+      return;
+    }
+
+    setPartStyle(getStyleFor(findPartElement(ref.current, activePart)));
+  }, [getStyleFor]);
+
   const sync = useCallback(() => {
     setStyle(getStyle());
+    syncPart();
 
     if (itemRef) {
       assignRefs([itemRef], ref.current);
     }
-  }, [getStyle, itemRef]);
+  }, [getStyle, syncPart, itemRef]);
 
   const scheduleSync = useCallback(() => {
     if (syncRafRef.current != null) return;
@@ -432,7 +473,11 @@ export const DraggableComponent = ({
         dispatch({
           type: "setUi",
           ui: {
-            itemSelector: isSelected ? null : { index, zone: zoneCompound },
+            // Drilling into a part shouldn't also toggle the component back off
+            itemSelector:
+              isSelected && !lastClickedPart.current
+                ? null
+                : { index, zone: zoneCompound },
           },
         });
       } else {
@@ -446,6 +491,7 @@ export const DraggableComponent = ({
     },
     [index, zoneCompound, id, isSelected, _experimentalFullScreenCanvas]
   );
+
 
   const appStore = useAppStoreApi();
 
@@ -498,6 +544,82 @@ export const DraggableComponent = ({
     ZoneStoreContext,
     (s) => s.hoveringComponent === id
   );
+
+  const selectedPart = useAppStore((s) =>
+    isSelected ? s.state.ui.selectedPart ?? null : null
+  );
+
+  const [hoveredPart, setHoveredPart] = useState<string | null>(null);
+
+  const partsVisible = hover || indicativeHover || isSelected;
+
+  const activePart = partsVisible ? hoveredPart ?? selectedPart : null;
+
+  useEffect(() => {
+    activePartRef.current = activePart;
+    scheduleSync();
+  }, [activePart, scheduleSync]);
+
+  // Only the hovered or selected component tracks part hover, so there is never a
+  // mousemove listener on every component on the canvas at once.
+  useEffect(() => {
+    if (!partsVisible || !ref.current) {
+      setHoveredPart(null);
+      return;
+    }
+
+    const el = ref.current as HTMLElement;
+
+    const onPartMove = (e: Event) => {
+      if (zoneStore.getState().draggedItem) {
+        setHoveredPart(null);
+        return;
+      }
+
+      setHoveredPart(findPartId(e.target as Element, el));
+    };
+
+    const onPartLeave = () => setHoveredPart(null);
+
+    el.addEventListener("mousemove", onPartMove);
+    el.addEventListener("mouseleave", onPartLeave);
+
+    return () => {
+      el.removeEventListener("mousemove", onPartMove);
+      el.removeEventListener("mouseleave", onPartLeave);
+    };
+  }, [partsVisible, ref.current, zoneStore]);
+
+  const componentParts = useAppStore(
+    (s) => s.config.components[componentType]?.parts
+  );
+
+  // A field tagged with a part that is never marked in the render output is unreachable
+  // on the canvas, so say so in development. The fields stay editable from the panel,
+  // which is why this is a warning and not an error.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    if (!isSelected || !ref.current || !componentParts) return;
+
+    findPartIdsInComponent(ref.current).forEach((partId) => {
+      partsEverMarked.add(`${componentType}:${parsePartId(partId).name}`);
+    });
+
+    Object.keys(componentParts).forEach((name) => {
+      const key = `${componentType}:${name}`;
+
+      // Parts render conditionally (Hero's image only exists in some modes), so absence
+      // right now proves nothing — only warn about parts never seen in this session,
+      // and only once each.
+      if (partsEverMarked.has(key) || partsWarned.has(key)) return;
+
+      partsWarned.add(key);
+
+      console.warn(
+        `[puck] Component "${componentType}" declares the part "${name}", but no element in its render output is marked with it, so it cannot be selected on the canvas. Spread {...puck.part("${name}")} onto the matching element. Its fields remain editable from the fields panel.`
+      );
+    });
+  }, [isSelected, componentType, componentParts]);
 
   useEffect(() => {
     if (!ref.current) {
@@ -752,6 +874,17 @@ export const DraggableComponent = ({
 
   return (
     <DropZoneProvider value={nextContextValue}>
+      {dragFinished &&
+        partsVisible &&
+        partStyle &&
+        createPortal(
+          <div
+            className={getPartClassName({ isHover: !!hoveredPart })}
+            style={partStyle}
+            data-puck-part-overlay
+          />,
+          portalEl || document.body
+        )}
       {dragFinished &&
         isVisible &&
         createPortal(

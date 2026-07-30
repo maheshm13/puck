@@ -55,6 +55,33 @@ const revealSelectedItem = <UserData extends Data>(
   return { ...partialUi, itemExpanded };
 };
 
+/**
+ * A part selection only means anything within the component it was made in, so drop it
+ * whenever the selection moves to a different component.
+ *
+ * Callers that select a component and one of its parts in the same dispatch (a canvas
+ * part click does) pass `selectedPart` explicitly and are left alone.
+ */
+const clearStalePartSelection = <UserData extends Data>(
+  state: PrivateAppState<UserData>,
+  partialUi: Partial<UiState>
+): Partial<UiState> => {
+  if (!("itemSelector" in partialUi)) return partialUi;
+  if ("selectedPart" in partialUi) return partialUi;
+  if (!state.ui.selectedPart) return partialUi;
+
+  const previousId = state.ui.itemSelector
+    ? getItem(state.ui.itemSelector, state)?.props.id
+    : null;
+  const nextId = partialUi.itemSelector
+    ? getItem(partialUi.itemSelector, state)?.props.id
+    : null;
+
+  if (previousId === nextId) return partialUi;
+
+  return { ...partialUi, selectedPart: null };
+};
+
 export const setUiAction = <UserData extends Data>(
   state: PrivateAppState<UserData>,
   action: SetUiAction
@@ -66,7 +93,7 @@ export const setUiAction = <UserData extends Data>(
     ...state,
     ui: {
       ...state.ui,
-      ...revealSelectedItem(state, partialUi),
+      ...clearStalePartSelection(state, revealSelectedItem(state, partialUi)),
     },
   };
 };

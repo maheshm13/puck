@@ -19,6 +19,15 @@ export interface BaseField {
   labelIcon?: ReactElement;
   metadata?: FieldMetadata;
   visible?: boolean;
+  /**
+   * Associates this field with a named part of the component, declared in
+   * `ComponentConfig.parts`. Fields sharing a part are grouped in the fields panel,
+   * and the part becomes selectable on the canvas via `puck.part()`.
+   *
+   * This is presentational only — it does not affect the prop shape or the saved data.
+   * Fields with no `part` are treated as belonging to the component as a whole.
+   */
+  part?: string;
 }
 
 export interface TextField extends BaseField {

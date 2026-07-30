@@ -90,8 +90,10 @@ exports[`Puck should generate the correct state on mount 1`] = `
             "plugin": {
               "current": null,
             },
+            "pluginRailVisible": true,
             "previewMode": "edit",
             "rightSideBarVisible": true,
+            "selectedPart": null,
             "viewports": {
               "controlsVisible": true,
               "current": {
@@ -153,8 +155,10 @@ exports[`Puck should generate the correct state on mount 1`] = `
         "plugin": {
           "current": null,
         },
+        "pluginRailVisible": true,
         "previewMode": "edit",
         "rightSideBarVisible": true,
+        "selectedPart": null,
         "viewports": {
           "controlsVisible": true,
           "current": {
@@ -259,8 +263,10 @@ exports[`Puck should generate the correct state on mount 1`] = `
       "plugin": {
         "current": "blocks",
       },
+      "pluginRailVisible": true,
       "previewMode": "edit",
       "rightSideBarVisible": false,
+      "selectedPart": null,
       "viewports": {
         "controlsVisible": true,
         "current": {

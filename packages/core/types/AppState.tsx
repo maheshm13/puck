@@ -19,6 +19,12 @@ export type UiState = {
   rightSideBarWidth?: number | null;
   mobilePanelExpanded?: boolean;
   itemSelector: ItemSelector | null;
+  /**
+   * Drill-in selection *within* the selected component, identified by the part id
+   * emitted by `puck.part()`. When set, the fields panel shows only that part's
+   * fields. Cleared automatically when the selection moves to another component.
+   */
+  selectedPart?: string | null;
   arrayState: Record<string, ArrayState | undefined>;
   previewMode: "interactive" | "edit";
   componentList: Record<

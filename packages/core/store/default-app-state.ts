@@ -9,6 +9,7 @@ export const defaultAppState: PrivateAppState = {
     pluginRailVisible: true,
     arrayState: {},
     itemSelector: null,
+    selectedPart: null,
     componentList: {},
     isDragging: false,
     itemExpanded: {},

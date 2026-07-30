@@ -44,3 +44,116 @@
   border-top: var(--puck-border-width-regular) solid var(--puck-color-border);
   margin-top: var(--puck-space-2);
 }
+
+/* Drill-in row for a component part */
+
+.PuckFieldsPart-row {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-top: var(--puck-border-width-regular) solid var(--puck-color-border);
+  color: var(--puck-color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+  gap: var(--puck-space-2);
+  padding: var(--puck-space-4);
+  text-align: left;
+  width: 100%;
+}
+
+.PuckFields-field + .PuckFieldsPart-row {
+  margin-top: var(--puck-space-2);
+}
+
+.PuckFieldsPart-row:focus-visible {
+  outline: var(--puck-border-width-focus) solid var(--puck-color-focus-ring);
+  outline-offset: calc(-1 * var(--puck-border-width-focus));
+}
+
+.PuckFieldsPart-row:hover {
+  background: var(--puck-color-interactive-soft);
+  color: var(--puck-color-interactive);
+}
+
+.PuckFieldsPart-rowIcon {
+  color: var(--puck-color-text-muted);
+  display: flex;
+}
+
+.PuckFieldsPart-row:hover .PuckFieldsPart-rowIcon,
+.PuckFieldsPart-row:hover .PuckFieldsPart-rowChevron {
+  color: var(--puck-color-interactive);
+}
+
+.PuckFieldsPart-rowLabel {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.PuckFieldsPart-rowCount {
+  background: var(--puck-color-surface-muted);
+  border-radius: var(--puck-radius-l);
+  color: var(--puck-color-text-muted);
+  font-size: var(--puck-font-size-xxxs);
+  font-weight: var(--puck-font-weight-medium);
+  padding: 1px 6px;
+}
+
+.PuckFieldsPart-rowChevron {
+  color: var(--puck-color-text-subtle);
+  flex-shrink: 0;
+}
+
+/* Header shown while drilled into a part */
+
+.PuckFieldsPart-header {
+  align-items: center;
+  background: var(--puck-color-surface-subtle);
+  border-bottom: var(--puck-border-width-regular) solid var(--puck-color-border);
+  color: var(--puck-color-text-secondary);
+  display: flex;
+  font-size: var(--puck-font-size-xxs);
+  font-weight: var(--puck-font-weight-semibold);
+  gap: var(--puck-space-2);
+  padding: var(--puck-space-3) var(--puck-space-4);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.PuckFieldsPart-back {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--puck-radius-m);
+  color: var(--puck-color-text-muted);
+  cursor: pointer;
+  display: flex;
+  padding: var(--puck-space-1);
+}
+
+.PuckFieldsPart-back:hover {
+  background: var(--puck-color-interactive-soft);
+  color: var(--puck-color-interactive);
+}
+
+.PuckFieldsPart-back:focus-visible {
+  outline: var(--puck-border-width-focus) solid var(--puck-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.PuckFieldsPart-headerIcon {
+  color: var(--puck-color-text-muted);
+  display: flex;
+}
+
+.PuckFieldsPart-headerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -2,7 +2,7 @@ import { Loader } from "../../../Loader";
 import { rootDroppableId } from "../../../../lib/root-droppable-id";
 import { ItemSelector } from "../../../../lib/data/get-item";
 import { getSelectorForId } from "../../../../lib/get-selector-for-id";
-import { UiState } from "../../../../types";
+import { Field, Fields as FieldsType, UiState } from "../../../../types";
 import { AutoFieldPrivate } from "../../../AutoField";
 import { fieldContextStore } from "../../../AutoField/store";
 import { AppStore, useAppStore, useAppStoreApi } from "../../../../store";
@@ -19,8 +19,19 @@ import {
 import { useRegisterFieldsSlice } from "../../../../store/slices/fields";
 import { useShallow } from "zustand/react/shallow";
 import { StoreApi } from "zustand";
+import { ChevronLeft, ChevronRight, SquareDashed } from "lucide-react";
+import {
+  buildPartLayout,
+  getArrayFieldId,
+  parsePartId,
+  PartGroup,
+} from "../../../../lib/parts";
 
 const getClassName = getClassNameFactory("PuckFields", styles);
+const getPartClassName = getClassNameFactory("PuckFieldsPart", styles);
+
+/** Stable identity, so the layout memo isn't invalidated on every store change. */
+const EMPTY_FIELDS: Partial<FieldsType> = {};
 
 const DefaultFields = ({
   children,
@@ -178,6 +189,118 @@ const FieldsChild = ({ fieldName }: { fieldName: string }) => {
 
 const FieldsChildMemo = memo(FieldsChild);
 
+/**
+ * A drill-in row for one part of the component. Always rendered, even when the part has
+ * no matching element on the canvas — the panel, not the canvas, is what guarantees
+ * every field stays reachable.
+ */
+const PartRow = ({
+  group,
+  onSelect,
+}: {
+  group: PartGroup;
+  onSelect: (name: string) => void;
+}) => (
+  <button
+    type="button"
+    className={getPartClassName("row")}
+    onClick={() => onSelect(group.name)}
+  >
+    <div className={getPartClassName("rowIcon")}>
+      {group.labelIcon ?? <SquareDashed size={16} />}
+    </div>
+    <div className={getPartClassName("rowLabel")}>{group.label}</div>
+    <div className={getPartClassName("rowCount")}>{group.fieldNames.length}</div>
+    <ChevronRight size={16} className={getPartClassName("rowChevron")} />
+  </button>
+);
+
+const PartHeader = ({
+  group,
+  onBack,
+}: {
+  group: PartGroup;
+  onBack: () => void;
+}) => (
+  <div className={getPartClassName("header")}>
+    <button
+      type="button"
+      className={getPartClassName("back")}
+      onClick={onBack}
+      title="Back to component"
+    >
+      <ChevronLeft size={16} />
+    </button>
+    <div className={getPartClassName("headerIcon")}>
+      {group.labelIcon ?? <SquareDashed size={16} />}
+    </div>
+    <div className={getPartClassName("headerLabel")}>{group.label}</div>
+  </div>
+);
+
+/**
+ * When a part is entered with an array index — from clicking one button of many on the
+ * canvas — open that array item so the user lands on the entry they clicked.
+ */
+const useOpenIndexedArrayItem = ({
+  componentId,
+  group,
+  index,
+  fields,
+}: {
+  componentId: string;
+  group: PartGroup | undefined;
+  index: number | undefined;
+  fields: Partial<FieldsType>;
+}) => {
+  const appStore = useAppStoreApi();
+
+  const arrayFieldName = useMemo(() => {
+    if (!group || index === undefined) return null;
+
+    return (
+      group.fieldNames.find((name) => fields[name]?.type === "array") ?? null
+    );
+  }, [group, index, fields]);
+
+  useEffect(() => {
+    if (!arrayFieldName || index === undefined) return;
+
+    const { state, dispatch, getCurrentData } = appStore.getState();
+    const arrayFieldId = getArrayFieldId(componentId, arrayFieldName);
+    const arrayState = state.ui.arrayState[arrayFieldId];
+
+    // ArrayField renders straight from `items`, so an entry must exist for every value
+    // before we write. Mirror its own derivation for the not-yet-recorded case rather
+    // than writing an empty list, which would render the array as having no items.
+    const items = arrayState?.items.length
+      ? arrayState.items
+      : Array.from<unknown>(getCurrentData().props?.[arrayFieldName] ?? []).map(
+          (_, idx) => ({
+            _originalIndex: idx,
+            _currentIndex: idx,
+            _arrayId: `${arrayFieldId}-${idx}`,
+          })
+        );
+
+    // Reordering decouples an item's position from its stable id, so go through `items`
+    // rather than assuming the positional default.
+    const openId = items[index]?._arrayId;
+
+    if (!openId || arrayState?.openId === openId) return;
+
+    dispatch({
+      type: "setUi",
+      ui: {
+        arrayState: {
+          ...state.ui.arrayState,
+          [arrayFieldId]: { items, openId },
+        },
+      },
+    });
+  }, [appStore, componentId, arrayFieldName, index]);
+};
+
 const FieldsInternal = ({ wrapFields = true }: { wrapFields?: boolean }) => {
   const overrides = useAppStore((s) => s.overrides);
   const componentResolving = useAppStore((s) => {
@@ -189,18 +312,50 @@ const FieldsInternal = ({ wrapFields = true }: { wrapFields?: boolean }) => {
   });
   const itemSelector = useAppStore(useShallow((s) => s.state.ui.itemSelector));
   const id = useAppStore((s) => s.selectedItem?.props.id);
+  const dispatch = useAppStore((s) => s.dispatch);
   const appStore = useAppStoreApi();
   useRegisterFieldsSlice(appStore, id);
 
   const fieldsLoading = useAppStore((s) => s.fields.loading);
-  const fieldNames = useAppStore(
-    useShallow((s) => {
-      if (s.fields.id === id) {
-        return Object.keys(s.fields.fields);
-      }
+  const fields = useAppStore((s) =>
+    s.fields.id === id ? s.fields.fields : EMPTY_FIELDS
+  );
 
-      return [];
-    })
+  const parts = useAppStore((s) =>
+    s.selectedItem
+      ? s.config.components[s.selectedItem.type]?.parts
+      : s.config.root?.parts
+  );
+
+  const layout = useMemo(
+    () => buildPartLayout(fields as Record<string, Field>, parts),
+    [fields, parts]
+  );
+
+  const selectedPart = useAppStore((s) => s.state.ui.selectedPart ?? null);
+
+  // Self-heal: a part id left over from a component that declared the same part name,
+  // or one whose fields have since been resolved away, falls back to component level.
+  const { activeGroup, activeIndex } = useMemo(() => {
+    if (!selectedPart) return { activeGroup: undefined, activeIndex: undefined };
+
+    const { name, index } = parsePartId(selectedPart);
+
+    return { activeGroup: layout.groups[name], activeIndex: index };
+  }, [selectedPart, layout]);
+
+  useOpenIndexedArrayItem({
+    componentId: id ?? "root",
+    group: activeGroup,
+    index: activeIndex,
+    fields,
+  });
+
+  const selectPart = useCallback(
+    (name: string | null) => {
+      dispatch({ type: "setUi", ui: { selectedPart: name } });
+    },
+    [dispatch]
   );
 
   const isLoading = fieldsLoading || componentResolving;
@@ -215,9 +370,29 @@ const FieldsInternal = ({ wrapFields = true }: { wrapFields?: boolean }) => {
       }}
     >
       <Wrapper isLoading={isLoading} itemSelector={itemSelector}>
-        {fieldNames.map((fieldName) => (
-          <FieldsChildMemo key={fieldName} fieldName={fieldName} />
-        ))}
+        {activeGroup ? (
+          <>
+            <PartHeader group={activeGroup} onBack={() => selectPart(null)} />
+            {activeGroup.fieldNames.map((fieldName) => (
+              <FieldsChildMemo key={fieldName} fieldName={fieldName} />
+            ))}
+          </>
+        ) : (
+          layout.entries.map((entry) =>
+            entry.type === "field" ? (
+              <FieldsChildMemo
+                key={`field:${entry.fieldName}`}
+                fieldName={entry.fieldName}
+              />
+            ) : (
+              <PartRow
+                key={`part:${entry.name}`}
+                group={layout.groups[entry.name]}
+                onSelect={selectPart}
+              />
+            )
+          )
+        )}
       </Wrapper>
       {isLoading && (
         <div className={getClassName("loadingOverlay")}>

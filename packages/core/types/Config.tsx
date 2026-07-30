@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { JSX, ReactElement, ReactNode } from "react";
 import { BaseField, Field, Fields } from "./Fields";
 import { ComponentData, ComponentMetadata, RootData } from "./Data";
 
@@ -38,6 +38,19 @@ type WithPartialProps<T, Props extends DefaultComponentProps> = Omit<
   props?: Partial<Props>;
 };
 
+/**
+ * A named, selectable region of a component — its heading, its buttons, its image.
+ * Declared on `ComponentConfig.parts`, referenced by `Field["part"]`, and marked on
+ * the DOM by spreading `puck.part(name)` in the component's `render`.
+ */
+export type PartConfig = {
+  /** Shown on the part's row in the fields panel. Defaults to the part's key. */
+  label?: string;
+  labelIcon?: ReactElement;
+  /** Set false to hide the part and its fields from the panel entirely. */
+  visible?: boolean;
+};
+
 export interface ComponentConfigExtensions {}
 
 type ComponentConfigInternal<
@@ -52,6 +65,12 @@ type ComponentConfigInternal<
   previewImage?: string;
   defaultProps?: FieldProps;
   fields?: Fields<FieldProps, UserField>;
+  /**
+   * Selectable regions of this component, keyed by the id used in `Field["part"]` and
+   * `puck.part()`. Purely presentational — declaring parts never changes the prop shape
+   * or the saved data, so it is safe to add to an already-published component.
+   */
+  parts?: Record<string, PartConfig>;
   permissions?: Partial<Permissions>;
   inline?: boolean;
   resolveFields?: (

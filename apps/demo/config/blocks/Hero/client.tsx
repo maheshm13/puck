@@ -3,7 +3,15 @@ import React from "react";
 import { ComponentConfig } from "@/core/types";
 import { quotes } from "./quotes";
 import { AutoField, FieldLabel, RichTextMenu } from "@/core";
-import { Link2, Quote } from "lucide-react";
+import {
+  AlignLeft,
+  Baseline,
+  Image as ImageIcon,
+  Link2,
+  MousePointerClick,
+  Quote,
+  Type,
+} from "lucide-react";
 import HeroComponent, { HeroProps } from "./Hero";
 import { heroRenderFields } from "./render-fields";
 
@@ -19,6 +27,18 @@ export const Hero: ComponentConfig<{
   label: "Hero",
   previewImage:
     "https://storage.googleapis.com/trulyfree-staging/FileData/0/0/1785151573496.png",
+  /**
+   * Selectable regions of the Hero. Select the Hero on the canvas, then click one of
+   * these regions to narrow the fields panel to just its fields. Fields left untagged
+   * (align, padding, sectionSpacing, sectionStyle) stay at component level.
+   */
+  parts: {
+    heading: { label: "Heading", labelIcon: <Type size={16} /> },
+    subtitle: { label: "Subtitle", labelIcon: <Baseline size={16} /> },
+    body: { label: "Description", labelIcon: <AlignLeft size={16} /> },
+    buttons: { label: "Buttons", labelIcon: <MousePointerClick size={16} /> },
+    image: { label: "Image", labelIcon: <ImageIcon size={16} /> },
+  },
   fields: {
     quote: {
       type: "external",
@@ -84,27 +104,32 @@ export const Hero: ComponentConfig<{
       },
       getItemSummary: (item) => item.label,
     },
-    title: { type: "text", contentEditable: true },
+    title: { type: "text", contentEditable: true, part: "heading" },
     titleStyle: {
       type: "typography",
       label: "Title style",
+      part: "heading",
     },
     subtitle: {
       type: "text",
       label: "Subtitle",
       contentEditable: true,
+      part: "subtitle",
     },
     subtitleStyle: {
       type: "typography",
       label: "Subtitle style",
+      part: "subtitle",
     },
     showSubtitle: {
       type: "boolean",
       label: "Show subtitle",
+      part: "subtitle",
     },
     description: {
       ...heroRenderFields.description,
       contentEditable: true,
+      part: "body",
       options: {
         heading: false,
         textAlign: false,
@@ -134,6 +159,7 @@ export const Hero: ComponentConfig<{
     },
     buttons: {
       type: "array",
+      part: "buttons",
       min: 1,
       max: 4,
       getItemSummary: (item) => item.label || "Button",
@@ -162,6 +188,7 @@ export const Hero: ComponentConfig<{
     },
     image: {
       ...heroRenderFields.image,
+      part: "image",
       objectFields: {
         ...heroRenderFields.image.objectFields,
         url: {

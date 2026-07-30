@@ -44,6 +44,7 @@ import { useDragAxis } from "./lib/use-drag-axis";
 import { useContextStore } from "../../lib/use-context-store";
 import { useShallow } from "zustand/react/shallow";
 import { renderContext } from "../Render";
+import { editorPart, noopPart } from "../../lib/parts";
 import { useSlots } from "../../lib/use-slots";
 import { ContextSlotRender, SlotRenderPure } from "../SlotRender";
 import { expandNode } from "../../lib/data/flatten-node";
@@ -170,6 +171,7 @@ const DropZoneChild = ({
       isEditing: true,
       dragRef: null,
       metadata: { ...metadata, ...componentConfig?.metadata },
+      part: editorPart,
     }),
     [metadata, componentConfig?.metadata]
   );
@@ -575,6 +577,7 @@ const DropZoneRenderItem = ({
         puck={{
           ...props.puck,
           renderDropZone: DropZoneRenderPure,
+          part: noopPart,
           metadata: { ...metadata, ...Component.metadata },
         }}
       />

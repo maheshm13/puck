@@ -9,6 +9,7 @@ import { Config, Data, Metadata, UserGenerics } from "../../types";
 import { useSlots } from "../../lib/use-slots";
 import { SlotRenderPure } from "../SlotRender/server";
 import { useRichtextProps } from "../RichTextEditor/lib/use-richtext-props";
+import { noopPart } from "../../lib/parts";
 
 type DropZoneRenderProps = {
   zone: string;
@@ -49,6 +50,7 @@ function DropZoneRenderItem({
       metadata,
       dragRef: null,
       isEditing: false,
+      part: noopPart,
     },
   };
 
@@ -132,6 +134,7 @@ export function Render<
       isEditing: false,
       dragRef: null,
       metadata,
+      part: noopPart,
     },
     title,
     editMode: false,
