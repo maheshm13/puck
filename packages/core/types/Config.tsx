@@ -61,8 +61,11 @@ type ComponentConfigInternal<
 > = {
   render: PuckComponent<RenderProps>;
   label?: string;
-  /** Optional preview image shown on hover of the info icon in the Blocks drawer */
-  previewImage?: string;
+  /**
+   * Optional preview image(s) shown on hover of the info icon in the Blocks drawer.
+   * Pass a string for one image (legacy) or a string[] for a carousel (arrows when > 1).
+   */
+  previewImage?: string | string[];
   defaultProps?: FieldProps;
   fields?: Fields<FieldProps, UserField>;
   /**

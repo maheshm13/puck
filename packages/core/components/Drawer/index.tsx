@@ -15,7 +15,7 @@ import { generateId } from "../../lib/generate-id";
 import { useDragListener } from "../DragDropContext";
 import { useSafeId } from "../../lib/use-safe-id";
 import { useDraggable, useDroppable } from "@dnd-kit/react";
-import { Info } from "lucide-react";
+import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -23,6 +23,10 @@ import {
   PopoverTrigger,
 } from "@radix-ui/react-popover";
 import { useMessage } from "../../lib/use-message";
+import {
+  normalizePreviewImages,
+  type PreviewImageValue,
+} from "../../lib/normalize-preview-images";
 
 const getClassName = getClassNameFactory("Drawer", styles);
 const getClassNameItem = getClassNameFactory("DrawerItem", styles);
@@ -39,12 +43,27 @@ const DrawerItemPreview = ({
 }: {
   name: string;
   label?: string;
-  previewImage: string;
+  previewImage: PreviewImageValue;
 }) => {
+  const images = useMemo(
+    () => normalizePreviewImages(previewImage),
+    [previewImage]
+  );
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previewLabel = useMessage("drawer-item-preview", {
     name: label ?? name,
+  });
+  const previousLabel = useMessage("drawer-item-preview-previous");
+  const nextLabel = useMessage("drawer-item-preview-next");
+  const showCarousel = images.length > 1;
+  const safeIndex =
+    images.length === 0 ? 0 : Math.min(activeIndex, images.length - 1);
+  const currentImage = images[safeIndex];
+  const positionLabel = useMessage("drawer-item-preview-position", {
+    current: String(safeIndex + 1),
+    total: String(images.length),
   });
 
   const clearCloseTimeout = () => {
@@ -65,6 +84,23 @@ const DrawerItemPreview = ({
   };
 
   useEffect(() => () => clearCloseTimeout(), []);
+
+  useEffect(() => {
+    if (open) {
+      setActiveIndex(0);
+    }
+  }, [open, images]);
+
+  const goTo = (direction: -1 | 1) => {
+    if (!showCarousel) return;
+    setActiveIndex(
+      (current) => (current + direction + images.length) % images.length
+    );
+  };
+
+  if (!currentImage) {
+    return null;
+  }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -95,12 +131,84 @@ const DrawerItemPreview = ({
           onCloseAutoFocus={(e) => e.preventDefault()}
           onMouseEnter={handleOpen}
           onMouseLeave={handleClose}
+          onKeyDown={(e) => {
+            if (!showCarousel) return;
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              goTo(-1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              goTo(1);
+            }
+          }}
         >
-          <img
-            src={previewImage}
-            alt={previewLabel}
-            className={getClassNameItem("previewImage")}
-          />
+          <div className={getClassNameItem("previewFrame")}>
+            <img
+              src={currentImage}
+              alt={
+                showCarousel ? `${previewLabel} — ${positionLabel}` : previewLabel
+              }
+              className={getClassNameItem("previewImage")}
+            />
+
+            {showCarousel ? (
+              <>
+                <button
+                  type="button"
+                  className={`${getClassNameItem("previewNav")} ${
+                    styles["DrawerItem-previewNav--previous"] ?? ""
+                  }`}
+                  title={previousLabel}
+                  aria-label={previousLabel}
+                  onPointerDown={stopDragEvent}
+                  onMouseDown={stopDragEvent}
+                  onClick={(e) => {
+                    stopDragEvent(e);
+                    goTo(-1);
+                  }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className={`${getClassNameItem("previewNav")} ${
+                    styles["DrawerItem-previewNav--next"] ?? ""
+                  }`}
+                  title={nextLabel}
+                  aria-label={nextLabel}
+                  onPointerDown={stopDragEvent}
+                  onMouseDown={stopDragEvent}
+                  onClick={(e) => {
+                    stopDragEvent(e);
+                    goTo(1);
+                  }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <div
+                  className={getClassNameItem("previewDots")}
+                  aria-hidden="true"
+                >
+                  {images.map((_, index) => (
+                    <span
+                      key={index}
+                      className={`${getClassNameItem("previewDot")}${
+                        index === safeIndex
+                          ? ` ${styles["DrawerItem-previewDot--active"] ?? ""}`
+                          : ""
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </div>
+
+          {showCarousel ? (
+            <div className={getClassNameItem("previewMeta")} aria-live="polite">
+              {positionLabel}
+            </div>
+          ) : null}
         </PopoverContent>
       </PopoverPortal>
     </Popover>
@@ -120,8 +228,13 @@ export const DrawerItemInner = ({
   label?: string;
   dragRef?: Ref<any>;
   isDragDisabled?: boolean;
-  previewImage?: string;
+  previewImage?: PreviewImageValue;
 }) => {
+  const previewImages = useMemo(
+    () => normalizePreviewImages(previewImage),
+    [previewImage]
+  );
+
   const CustomInner = useMemo(
     () =>
       children ||
@@ -144,11 +257,11 @@ export const DrawerItemInner = ({
           <div className={getClassNameItem("draggable")}>
             <div className={getClassNameItem("name")}>{label ?? name}</div>
             <div className={getClassNameItem("actions")}>
-              {previewImage ? (
+              {previewImages.length > 0 ? (
                 <DrawerItemPreview
                   name={name}
                   label={label}
-                  previewImage={previewImage}
+                  previewImage={previewImage!}
                 />
               ) : null}
               <div className={getClassNameItem("icon")}>
@@ -180,7 +293,7 @@ const DrawerItemDraggable = ({
   label?: string;
   id: string;
   isDragDisabled?: boolean;
-  previewImage?: string;
+  previewImage?: PreviewImageValue;
 }) => {
   const { ref } = useDraggable({
     id,
@@ -230,7 +343,7 @@ const DrawerItem = ({
   label?: string;
   index?: number; // TODO deprecate
   isDragDisabled?: boolean;
-  previewImage?: string;
+  previewImage?: PreviewImageValue;
 }) => {
   const resolvedId = id || name;
   const [dynamicId, setDynamicId] = useState(generateId(resolvedId));

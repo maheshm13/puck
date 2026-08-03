@@ -37,6 +37,10 @@ export {
   DESIGN_BREAKPOINTS,
   type DesignBreakpoint,
 } from "../lib/use-synced-device-breakpoint";
+export {
+  normalizePreviewImages,
+  type PreviewImageValue,
+} from "../lib/normalize-preview-images";
 export { setDeep } from "../lib/data/set-deep";
 export { walkTree } from "../lib/data/walk-tree";
 export {

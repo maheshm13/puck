@@ -189,13 +189,14 @@ export function Editor({ data, onPublish }) {
               (not clipped by the sidebar).
             </p>
             <h3>Usage</h3>
-            <Pre>{`Hero: {
-  label: "Hero",
-  previewImage: "https://your-cdn.com/previews/hero.png",
-  fields: { /* ... */ },
-  defaultProps: { /* ... */ },
-  render: (props) => { /* ... */ },
-}`}</Pre>
+            <Pre>{`// Single image (legacy — still supported)
+previewImage: "https://your-cdn.com/previews/hero.png",
+
+// Multiple images — carousel with arrows when length > 1
+previewImage: [
+  "https://your-cdn.com/previews/hero-1.png",
+  "https://your-cdn.com/previews/hero-2.png",
+],`}</Pre>
             <div className={styles["DocsPage-tableWrap"]}>
               <table>
                 <thead>
@@ -207,9 +208,15 @@ export function Editor({ data, onPublish }) {
                 <tbody>
                   <tr>
                     <td>
-                      <code>previewImage</code> set
+                      <code>string</code> or one-item array
                     </td>
-                    <td>Info icon shown; hover shows the image</td>
+                    <td>Info icon; hover shows that image (no arrows)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>string[]</code> with 2+ URLs
+                    </td>
+                    <td>Carousel with left/right arrows</td>
                   </tr>
                   <tr>
                     <td>
@@ -221,8 +228,8 @@ export function Editor({ data, onPublish }) {
               </table>
             </div>
             <p>
-              Prefer a stable CDN URL. Landscape screenshots (~400px wide) fit
-              the default popover size well.
+              Prefer stable CDN URLs. Existing single-string configs keep working
+              without changes.
             </p>
           </section>
 
@@ -485,7 +492,7 @@ style={typographyToStyle(titleStyle, viewportWidth)}`}</Pre>
           <section id="reference" className={styles["DocsPage-section"]}>
             <h2>API reference</h2>
             <Pre>{`// Component config — drawer preview
-previewImage?: string;
+previewImage?: string | string[];
 
 // Initial / controlled UI — plugin rail
 ui.pluginRailVisible?: boolean; // default true

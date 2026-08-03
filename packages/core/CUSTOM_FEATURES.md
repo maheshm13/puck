@@ -6,21 +6,28 @@ Extras added on top of `@puckeditor/core` **0.22.2**. Use these when integrating
 
 ## 1. Component preview image (`previewImage`)
 
-Show an info icon next to a block in the **Blocks** drawer. Hovering the icon opens a preview image (portaled so it is not clipped by the sidebar).
+Show an info icon next to a block in the **Blocks** drawer. Hovering the icon opens a preview (portaled so it is not clipped by the sidebar).
+
+Supports **one image** (legacy string) or **multiple images** (string array). With more than one image, the popover becomes a small carousel with arrow controls.
 
 ### Where to pass it
 
 On each **component config** object in `config.components`:
 
 ```ts
-import type { Config } from "@puckeditor/core";
+import type { Config } from "appscrip-page-builder-core";
 
 const config: Config = {
   components: {
     Hero: {
       label: "Hero",
-      // Optional — omit to hide the info icon
+      // Single image (still fully supported)
       previewImage: "https://your-cdn.com/previews/hero.png",
+      // Or multiple images (carousel + arrows):
+      // previewImage: [
+      //   "https://your-cdn.com/previews/hero-1.png",
+      //   "https://your-cdn.com/previews/hero-2.png",
+      // ],
       fields: {
         /* ... */
       },
@@ -37,22 +44,26 @@ const config: Config = {
 
 ### Behavior
 
-| Condition              | Result                                      |
-| ---------------------- | ------------------------------------------- |
-| `previewImage` set     | Info icon shown; hover shows the image      |
-| `previewImage` omitted | No info icon                                |
+| Condition | Result |
+| --- | --- |
+| `previewImage` string | Info icon; hover shows that image (no arrows) |
+| `previewImage` string[] with 1 URL | Same as a single string |
+| `previewImage` string[] with 2+ URLs | Carousel; left/right arrows (+ dots / “1 of N”) |
+| `previewImage` omitted / empty | No info icon |
 
 ### Type
 
 ```ts
 // ComponentConfig
-previewImage?: string; // image URL
+previewImage?: string | string[]; // image URL(s)
 ```
 
 ### Tips
 
-- Prefer a stable CDN / storage URL.
-- Landscape screenshots (~400px wide) work well with the default popover size.
+- Prefer stable CDN / storage URLs.
+- The preview popover uses a **fixed frame** (~360×200). Short/wide images (headers) are letterboxed instead of collapsing to a thin bar; tall images scale down to fit.
+- For best results, use screenshots around that aspect ratio, but any size is fine.
+- Existing apps that pass a single string do **not** need changes.
 
 ---
 
@@ -423,8 +434,8 @@ normalizeSurfaceValue(value)
 ## Quick reference (all)
 
 ```ts
-// Component config — drawer preview
-previewImage?: string;
+// Component config — drawer preview (string or string[]; carousel when > 1)
+previewImage?: string | string[];
 
 // Initial / controlled UI — plugin rail
 ui.pluginRailVisible?: boolean; // default true

@@ -94,12 +94,17 @@ Full details: [`packages/core/CUSTOM_FEATURES.md`](./packages/core/CUSTOM_FEATUR
 
 ### 1. Block preview image (`previewImage`)
 
-Optional image URL on a component config. Shows an info icon in the Blocks drawer; hover reveals the preview.
+Optional image URL(s) on a component config. Shows an info icon in the Blocks drawer; hover reveals the preview. Pass a `string` for one image, or `string[]` for a carousel (arrows appear when there is more than one).
 
 ```ts
 Hero: {
   label: "Hero",
-  previewImage: "https://your-cdn.com/previews/hero.png",
+  // Single image (still supported):
+  // previewImage: "https://your-cdn.com/previews/hero.png",
+  previewImage: [
+    "https://your-cdn.com/previews/hero-1.png",
+    "https://your-cdn.com/previews/hero-2.png",
+  ],
   fields: { /* ... */ },
   render: (props) => { /* ... */ },
 }

@@ -25,8 +25,11 @@ export const Hero: ComponentConfig<{
   };
 }> = {
   label: "Hero",
-  previewImage:
+  // string | string[] — single URL still works; multiple enables drawer carousel arrows
+  previewImage: [
     "https://storage.googleapis.com/trulyfree-staging/FileData/0/0/1785151573496.png",
+    "https://images.unsplash.com/photo-1682687220063-4742bd7fd538?w=800&q=80",
+  ],
   /**
    * Selectable regions of the Hero. Select the Hero on the canvas, then click one of
    * these regions to narrow the fields panel to just its fields. Fields left untagged

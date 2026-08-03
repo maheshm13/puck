@@ -114,18 +114,90 @@
   border: var(--puck-border-width-regular) solid var(--puck-color-border);
   border-radius: var(--puck-radius-m);
   box-shadow: var(--puck-box-shadow-m, 0 8px 24px rgba(0, 0, 0, 0.12));
-  max-width: min(400px, 85vw);
+  /* Fixed card size so short/wide previews (e.g. headers) don't collapse to a thin bar */
+  width: min(360px, 85vw);
   overflow: hidden;
   padding: var(--puck-space-2);
   z-index: 1000;
 }
 
+.DrawerItem-previewFrame {
+  align-items: center;
+  background: var(--puck-color-surface-muted);
+  border-radius: var(--puck-radius-s);
+  display: flex;
+  height: 200px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
 .DrawerItem-previewImage {
   display: block;
   height: auto;
-  max-height: 280px;
+  max-height: 100%;
   max-width: 100%;
-  min-width: 280px;
   object-fit: contain;
   width: auto;
+}
+
+.DrawerItem-previewNav {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.55);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  z-index: 1;
+}
+
+.DrawerItem-previewNav:hover {
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.DrawerItem-previewNav--previous {
+  left: var(--puck-space-2);
+}
+
+.DrawerItem-previewNav--next {
+  right: var(--puck-space-2);
+}
+
+.DrawerItem-previewDots {
+  bottom: var(--puck-space-2);
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.DrawerItem-previewDot {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  display: block;
+  height: 6px;
+  width: 6px;
+}
+
+.DrawerItem-previewDot--active {
+  background: #fff;
+}
+
+.DrawerItem-previewMeta {
+  color: var(--puck-color-text-muted);
+  font-size: var(--puck-font-size-xxxs, 11px);
+  margin-top: var(--puck-space-2);
+  text-align: center;
 }

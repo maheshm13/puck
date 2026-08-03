@@ -34,6 +34,9 @@ export const defaultDictionary = {
   "drawer-category-other": "Other",
   "drawer-item-preview": "Preview {name}",
   "drawer-item-preview-close": "Close preview",
+  "drawer-item-preview-previous": "Previous preview image",
+  "drawer-item-preview-next": "Next preview image",
+  "drawer-item-preview-position": "Image {current} of {total}",
   // Canvas
   "canvas-noconfig": "No configuration for {type}",
   // Fields
