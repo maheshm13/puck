@@ -2,8 +2,16 @@ export interface BubbledPointerEventType extends PointerEvent {
   originalTarget: EventTarget | null;
 }
 
-// Necessary to enable server build
-const BaseEvent = typeof PointerEvent !== "undefined" ? PointerEvent : Event;
+// Necessary to enable server build (Node 14 has neither PointerEvent nor Event).
+const BaseEvent =
+  typeof PointerEvent !== "undefined"
+    ? PointerEvent
+    : typeof Event !== "undefined"
+      ? Event
+      : (class {
+          // eslint-disable-next-line @typescript-eslint/no-useless-constructor
+          constructor(_type?: string, _init?: EventInit) {}
+        } as unknown as typeof Event);
 
 export class BubbledPointerEvent extends BaseEvent {
   _originalTarget: EventTarget | null = null;

@@ -1,3 +1,6 @@
+// Must be first: Node 14 lacks AbortController; @dnd-kit needs it at import time.
+import "./abort-controller-polyfill";
+
 export type { PuckAction } from "../reducer/actions";
 
 export * from "../types/API";

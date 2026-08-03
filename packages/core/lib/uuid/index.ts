@@ -1,3 +1,4 @@
+import { randomUUID as nodeRandomUUID } from "crypto";
 import rng from "./rng";
 import { unsafeStringify } from "./stringify";
 
@@ -28,8 +29,15 @@ function v4<TBuf extends Uint8Array = Uint8Array>(
   buf?: TBuf,
   offset?: number
 ): UUIDTypes<TBuf> {
-  if (!buf && !options && crypto.randomUUID) {
-    return crypto.randomUUID();
+  // Prefer Web Crypto global; bare `crypto` throws ReferenceError in Node < 19 ESM.
+  // Fall back to Node's crypto.randomUUID (14.17+) before the rng-based path.
+  if (!buf && !options) {
+    if (globalThis.crypto?.randomUUID) {
+      return globalThis.crypto.randomUUID();
+    }
+    if (typeof nodeRandomUUID === "function") {
+      return nodeRandomUUID();
+    }
   }
 
   // Putting tail-code that could just go inline here in a separate function to

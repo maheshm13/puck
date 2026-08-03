@@ -1,6 +1,6 @@
 {
   "name": "appscrip-page-builder-core",
-  "version": "0.1.0",
+  "version": "0.1.3-experimental",
   "description": "The open-source visual editor for React (Appscrip fork)",
   "repository": "maheshm13/puck",
   "bugs": "https://github.com/maheshm13/puck/issues",
@@ -23,7 +23,8 @@
     "WYSIWYG"
   ],
   "private": false,
-  "main": "./dist/index.js",
+  "main": "./dist/node-entry.js",
+  "module": "./dist/node-entry.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -34,8 +35,8 @@
       },
       "default": {
         "types": "./dist/index.d.ts",
-        "import": "./dist/index.mjs",
-        "require": "./dist/index.js"
+        "import": "./dist/node-entry.mjs",
+        "require": "./dist/node-entry.js"
       }
     },
     "./rsc": {
@@ -61,12 +62,15 @@
     }
   },
   "license": "MIT",
+  "browser": {
+    "crypto": false
+  },
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "lint": "eslint \"**/*.ts*\"",
-    "build": "rm -rf dist && tsup bundle/index.ts bundle/rsc.tsx bundle/no-external.ts bundle/internal.ts",
+    "build": "rm -rf dist && tsup bundle/index.ts bundle/rsc.tsx bundle/no-external.ts bundle/internal.ts && node scripts/write-node-entries.mjs",
     "test": "jest",
     "prepare": "cp ../../README.md . && yarn build",
     "postpublish": "rm README.md"
