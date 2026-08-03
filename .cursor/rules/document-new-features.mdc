@@ -1,0 +1,38 @@
+---
+description: New user-facing features must be added to the demo documentation page
+alwaysApply: true
+---
+
+# Document new features (not bug fixes)
+
+When you ship a **new user-facing feature** in Appscrip Page Builder, update the official demo docs in the same change.
+
+## Applies to
+
+- New field types, hooks, config options, editor UX, public exports
+- Behavior users must learn to adopt (e.g. multi-image preview, viewport sync, parts)
+
+## Does NOT apply to
+
+- Bug fixes
+- Refactors / performance / internal cleanup
+- Test-only or docs-only typo fixes
+- Dependency bumps with no API/UX change
+
+## Required updates for a new feature
+
+1. **`apps/demo/app/documentation/page.tsx`**
+   - Add a TOC entry (correct group)
+   - Add a feature card if it is a major capability
+   - Add a full section: what it is, usage example, behavior table if useful
+   - Use package name `appscrip-page-builder-core` (never `@puckeditor/core`)
+2. **`FEATURE_LOG.md`** — new row at the top
+3. **`packages/core/CUSTOM_FEATURES.md`** and/or **`FIELD-PARTS.md`** when it is an API/config change
+4. **`README.md`** when it is a top-level capability users discover from the repo root
+
+## Quality bar for the docs page
+
+- Match the existing docs UX (hero, cards, labeled code blocks, tips/notes)
+- Include a copy-pasteable example
+- Mention how to try it in the demo when possible (e.g. Hero block)
+- Keep install/import snippets on the current package name and CSS path (`./puck.css`)

@@ -1,4 +1,10 @@
+import { Outfit } from "next/font/google";
 import "./styles.css";
+
+const sans = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export default function RootLayout({
   children,
@@ -16,7 +22,7 @@ export default function RootLayout({
           ></script>
         )}
       </head>
-      <body>
+      <body className={sans.className}>
         <div>{children}</div>
       </body>
     </html>

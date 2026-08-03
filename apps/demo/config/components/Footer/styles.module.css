@@ -1,0 +1,98 @@
+.Footer {
+  background: #0b1220;
+  color: #e8eefc;
+  margin-top: auto;
+}
+
+.Footer-inner {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 48px 20px 28px;
+}
+
+@media (min-width: 768px) {
+  .Footer-inner {
+    padding: 56px 32px 32px;
+  }
+}
+
+.Footer-grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .Footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+.Footer-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+.Footer-blurb {
+  color: rgba(232, 238, 252, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 36ch;
+}
+
+.Footer-heading {
+  color: rgba(232, 238, 252, 0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.Footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.Footer-list li {
+  margin: 0 0 10px;
+}
+
+.Footer-list a {
+  color: rgba(232, 238, 252, 0.88);
+  font-size: 0.925rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.Footer-list a:hover {
+  color: #fff;
+}
+
+.Footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(232, 238, 252, 0.55);
+  font-size: 0.85rem;
+  margin-top: 36px;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+
+.Footer-bottom a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.Footer-bottom a:hover {
+  color: #fff;
+}

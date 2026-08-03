@@ -11,7 +11,7 @@ export const Root: RootConfig<{
   };
 }> = {
   defaultProps: {
-    title: "My Page",
+    title: "Page Builder",
   },
   render: ({ puck: { isEditing, renderDropZone: DropZone } }) => {
     return (
@@ -20,33 +20,7 @@ export const Root: RootConfig<{
       >
         <Header editMode={isEditing} />
         <DropZone zone="default-zone" style={{ flexGrow: 1 }} />
-
-        <Footer>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-          <Footer.List title="Section">
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-            <Footer.Link href="#">Label</Footer.Link>
-          </Footer.List>
-        </Footer>
+        <Footer />
       </div>
     );
   },

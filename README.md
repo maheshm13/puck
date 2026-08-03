@@ -1,26 +1,37 @@
 # Appscrip Page Builder
 
-**The visual editor for React** — Appscrip fork of [Puck](https://github.com/puckeditor/puck), published as [`appscrip-page-builder-core`](https://www.npmjs.com/package/appscrip-page-builder-core).
+**The visual editor for React** — published as [`appscrip-page-builder-core`](https://www.npmjs.com/package/appscrip-page-builder-core).
 
 Build drag-and-drop page editing experiences with your own React components. You own the data; there is no vendor lock-in.
 
 | | |
 | --- | --- |
 | **npm** | [`appscrip-page-builder-core`](https://www.npmjs.com/package/appscrip-page-builder-core) |
+| **Repository** | [`maheshm13/puck`](https://github.com/maheshm13/puck) |
+| **Documentation** | [`apps/demo` → `/documentation`](./apps/demo/app/documentation/page.tsx) (run the demo locally) |
+| **Feature log** | [`FEATURE_LOG.md`](./FEATURE_LOG.md) |
 | **Current version** | `0.1.3-experimental` |
-| **Based on** | `@puckeditor/core` **0.22.2** |
+| **Based on** | Puck / `@puckeditor/core` **0.22.2** |
 | **License** | MIT |
+
+## Links
+
+- [npm package](https://www.npmjs.com/package/appscrip-page-builder-core)
+- [GitHub repository](https://github.com/maheshm13/puck)
+- [Custom features guide](./packages/core/CUSTOM_FEATURES.md)
+- [Field parts guide](./FIELD-PARTS.md)
+- [Feature log](./FEATURE_LOG.md)
 
 ## What is this?
 
-This package is a modular visual editor for React (including Next.js). Same core idea as upstream Puck:
+This package is a modular visual editor for React (including Next.js):
 
 1. Define a **config** (your components + fields + `render`)
 2. Author pages in the **`<Puck>`** editor
 3. Persist JSON **data**
 4. Publish with **`<Render>`** (or the RSC entry)
 
-On top of Puck 0.22.2, this fork adds TFM / Appscrip features for richer design controls, block previews, UI polish, and part-based field selection. See [Custom features](#custom-features) below.
+On top of Puck 0.22.2, this project adds Appscrip / TFM features for richer design controls, block previews, UI polish, and part-based field selection. See [Custom features](#custom-features) below.
 
 ## Install
 
@@ -90,7 +101,11 @@ import { Render } from "appscrip-page-builder-core/rsc";
 
 ## Custom features
 
-Full details: [`packages/core/CUSTOM_FEATURES.md`](./packages/core/CUSTOM_FEATURES.md) and [`FIELD-PARTS.md`](./FIELD-PARTS.md).
+Full details:
+
+- [`packages/core/CUSTOM_FEATURES.md`](./packages/core/CUSTOM_FEATURES.md)
+- [`FIELD-PARTS.md`](./FIELD-PARTS.md)
+- Demo docs UI: run the demo and open **`/documentation`**
 
 ### 1. Block preview image (`previewImage`)
 
@@ -125,7 +140,7 @@ Header arrow toggles only the narrow Blocks / Outline / Audit **icon rail**. The
 
 ### 3. Design fields
 
-Responsive field types for styling. Prefer the `use*` hooks in the editor so values follow the canvas viewport switcher.
+Responsive field types for styling. Prefer the `use*` hooks in the editor so values follow the canvas viewport switcher (field tabs sync with the canvas).
 
 | Field type | Breakpoints | Controls | Hook |
 | --- | --- | --- | --- |
@@ -180,7 +195,7 @@ Tag fields to visible regions of a component. Click a region on the canvas to na
 2. Tag fields with `part: "heading"` (etc.)  
 3. Spread `{...puck.part("heading")}` on the matching DOM nodes  
 
-See [`FIELD-PARTS.md`](./FIELD-PARTS.md). Demo: `apps/demo/config/blocks/Hero`.
+If `labelIcon` is omitted, a default Lucide `Component` icon is shown. See [`FIELD-PARTS.md`](./FIELD-PARTS.md). Demo: `apps/demo/config/blocks/Hero`.
 
 ## Local development
 
@@ -192,13 +207,18 @@ cd apps/demo
 yarn dev
 ```
 
+Then open:
+
+- Editor playground: [http://localhost:3000](http://localhost:3000)
+- Documentation: [http://localhost:3000/documentation](http://localhost:3000/documentation)
+
 Useful paths:
 
 | Path | Purpose |
 | --- | --- |
-| `packages/core` | Publishable editor package |
+| `packages/core` | Publishable editor package (`appscrip-page-builder-core`) |
 | `apps/demo` | Full playground + `/documentation` |
-| `apps/docs` | Upstream-style docs site |
+| `apps/docs` | Extra docs site (optional) |
 | `recipes/` | Next.js / React Router starters |
 
 ## Package exports
@@ -210,13 +230,9 @@ Useful paths:
 | `appscrip-page-builder-core/puck.css` | Full editor styles |
 | `appscrip-page-builder-core/no-external.css` | Styles without external font imports |
 
-## Upstream
+## Credits
 
-Based on [Puck](https://puckeditor.com) by the [Puck contributors](https://github.com/puckeditor/puck). Upstream docs and demos remain useful for core editor concepts (config, data, plugins, overrides, slots).
-
-- [Puck documentation](https://puckeditor.com/docs)
-- [Puck demo](https://demo.puckeditor.com/edit)
-- [Puck GitHub](https://github.com/puckeditor/puck)
+Based on [Puck](https://github.com/puckeditor/puck) (MIT). This repository is the Appscrip / TFM fork maintained at [maheshm13/puck](https://github.com/maheshm13/puck) and published as [appscrip-page-builder-core](https://www.npmjs.com/package/appscrip-page-builder-core).
 
 ## License
 

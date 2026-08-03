@@ -11,6 +11,8 @@ Track features and notable fixes added to **Appscrip Page Builder** (`appscrip-p
 
 | Date | Feature | Summary | Main paths | Author | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-08-03 | Docs UX redesign + feature docs rule | Professional `/documentation` UX; Cursor rule requires docs updates for new features only | `apps/demo/app/documentation/*`, `.cursor/rules/document-new-features.mdc` | — | Bug fixes exempt from docs page |
+| 2026-08-03 | Demo docs refresh | `/documentation` updated for `appscrip-page-builder-core` + latest features | `apps/demo/app/documentation/page.tsx` | — | Package name, viewport sync, parts, multi-preview, rail |
 | 2026-08-03 | Default part icon | Parts without `labelIcon` use Lucide `Component` instead of dashed-square placeholder | `packages/core/components/Puck/components/Fields/index.tsx` | — | Custom `labelIcon` still wins when passed |
 | 2026-08-03 | Header arrow closes plugin rail only | Arrow toggles Blocks/Outline/Audit icon rail only; content panel stays (use PanelLeft for that) | `Header/`, `Layout/` | — | Rail and content panel are independent |
 | 2026-08-03 | Preview popover fixed frame | Drawer preview uses a fixed ~360×200 frame so short/wide images don’t collapse to a thin bar | `packages/core/components/Drawer/styles.module.css` | — | Letterboxed with `object-fit: contain` |

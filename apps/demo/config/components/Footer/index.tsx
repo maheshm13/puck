@@ -1,100 +1,78 @@
-import { ReactNode } from "react";
-import { Section } from "../Section";
+import { getClassNameFactory } from "@/core/lib";
 
-const FooterLink = ({ children, href }: { children: string; href: string }) => {
-  const El = href ? "a" : "span";
+import styles from "./styles.module.css";
 
+const getClassName = getClassNameFactory("Footer", styles);
+
+const REPO = "https://github.com/maheshm13/puck";
+const NPM = "https://www.npmjs.com/package/appscrip-page-builder-core";
+
+const Footer = () => {
   return (
-    <li style={{ paddingBottom: 8 }}>
-      <El
-        href={href}
-        style={{
-          textDecoration: "none",
-          fontSize: "14px",
-          color: "var(--puck-color-grey-05)",
-        }}
-      >
-        {children}
-      </El>
-    </li>
-  );
-};
-
-const FooterList = ({
-  children,
-  title,
-}: {
-  children: ReactNode;
-  title: string;
-}) => {
-  return (
-    <div>
-      <h3
-        style={{
-          margin: 0,
-          padding: 0,
-          fontSize: "inherit",
-          fontWeight: "600",
-          color: "var(--puck-color-text-muted)",
-        }}
-      >
-        {title}
-      </h3>
-      <ul
-        style={{
-          listStyle: "none",
-          margin: 0,
-          padding: 0,
-          paddingTop: 12,
-        }}
-      >
-        {children}
-      </ul>
-    </div>
-  );
-};
-
-const Footer = ({ children }: { children: ReactNode }) => {
-  return (
-    <footer style={{ background: "var(--puck-color-surface)" }}>
-      <h2 style={{ visibility: "hidden", height: 0, margin: 0 }}>Footer</h2>
-      <div style={{ padding: 32 }}>
-        <Section>
-          <div
-            style={{
-              display: "grid",
-              gridGap: 24,
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              paddingTop: 24,
-              paddingBottom: 24,
-            }}
-          >
-            {children}
+    <footer className={getClassName()}>
+      <div className={getClassName("inner")}>
+        <div className={getClassName("grid")}>
+          <div>
+            <p className={getClassName("brand")}>Page Builder</p>
+            <p className={getClassName("blurb")}>
+              Appscrip&apos;s visual editor for React — bring your own
+              components, own your data, ship pages without vendor lock-in.
+            </p>
           </div>
-        </Section>
-      </div>
-      <div
-        style={{
-          padding: 64,
-          textAlign: "center",
-          color: "var(--puck-color-text-muted)",
-          background: "var(--puck-color-surface-subtle)",
-        }}
-      >
-        Made by{" "}
-        <a
-          href="https://github.com/chrisvxd"
-          target="_blank"
-          style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}
-        >
-          Chris Villa
-        </a>
+
+          <div>
+            <p className={getClassName("heading")}>Product</p>
+            <ul className={getClassName("list")}>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              <li>
+                <a href="/documentation">Documentation</a>
+              </li>
+              <li>
+                <a href="/edit">Open editor</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className={getClassName("heading")}>Resources</p>
+            <ul className={getClassName("list")}>
+              <li>
+                <a href={NPM} target="_blank" rel="noreferrer">
+                  npm package
+                </a>
+              </li>
+              <li>
+                <a href={REPO} target="_blank" rel="noreferrer">
+                  GitHub repository
+                </a>
+              </li>
+              <li>
+                <a href={`${REPO}#readme`} target="_blank" rel="noreferrer">
+                  README
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className={getClassName("bottom")}>
+          <span>© {new Date().getFullYear()} Appscrip · MIT License</span>
+          <span>
+            Based on{" "}
+            <a
+              href="https://github.com/puckeditor/puck"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Puck
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );
 };
-
-Footer.List = FooterList;
-Footer.Link = FooterLink;
 
 export { Footer };
