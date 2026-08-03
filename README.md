@@ -110,15 +110,15 @@ Hero: {
 }
 ```
 
-### 2. Collapse plugin rail (`pluginRailVisible`)
+### 2. Collapse plugin icon rail (header arrow)
 
-Header control collapses the left plugin icon rail and left panel together (`--puck-pluginbar-width: 0` when hidden). Optional is `true`.
+Header arrow toggles only the narrow Blocks / Outline / Audit **icon rail**. The wider content panel (LAYOUT / component list) stays open; use the header **PanelLeft** icon to hide that.
 
 ```tsx
 <Puck
   config={config}
   data={data}
-  ui={{ pluginRailVisible: true }}
+  ui={{ pluginRailVisible: true, leftSideBarVisible: true }}
   onPublish={save}
 />
 ```

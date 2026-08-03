@@ -18,8 +18,14 @@
     padding-left: 67px;
   }
 
+  /* Legacy layout with no plugin rail / toggle */
   .PuckHeader--hidePlugins {
     padding-left: 0;
+  }
+
+  /* Rail collapsed via arrow — keep a slim expand control */
+  .PuckHeader--pluginRailCollapsed {
+    padding-left: 32px;
   }
 }
 
@@ -51,6 +57,11 @@
   .PuckHeader--hidePlugins .PuckHeader-blocksPanelToggle {
     display: none;
   }
+
+  .PuckHeader--pluginRailCollapsed .PuckHeader-blocksPanelToggle {
+    display: flex;
+    width: 32px;
+  }
 }
 
 .PuckHeader-blocksPanelToggle:hover {
@@ -76,7 +87,8 @@
     border-left: var(--puck-border-width-regular) solid var(--puck-color-border);
   }
 
-  .PuckHeader--hidePlugins .PuckHeader-inner {
+  .PuckHeader--hidePlugins .PuckHeader-inner,
+  .PuckHeader--pluginRailCollapsed .PuckHeader-inner {
     border-left: none;
   }
 }

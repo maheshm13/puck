@@ -11,6 +11,7 @@ Track features and notable fixes added to **Appscrip Page Builder** (`appscrip-p
 
 | Date | Feature | Summary | Main paths | Author | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-08-03 | Header arrow closes plugin rail only | Arrow toggles Blocks/Outline/Audit icon rail only; content panel stays (use PanelLeft for that) | `Header/`, `Layout/` | — | Rail and content panel are independent |
 | 2026-08-03 | Preview popover fixed frame | Drawer preview uses a fixed ~360×200 frame so short/wide images don’t collapse to a thin bar | `packages/core/components/Drawer/styles.module.css` | — | Letterboxed with `object-fit: contain` |
 | 2026-08-03 | Multi-image `previewImage` carousel | `previewImage` accepts `string \| string[]`. Multiple images show a drawer carousel with arrows; single string stays unchanged. | `packages/core/components/Drawer/`, `lib/normalize-preview-images.ts`, `types/Config.tsx` | — | Backward compatible with existing string configs |
 | 2026-08-03 | Design-field ↔ canvas viewport sync | Web / Tablet / Mobile tabs in design fields also switch the editor canvas viewport (two-way). Shared hook for future fields. | `packages/core/lib/use-synced-device-breakpoint.ts`, design field components under `AutoField/fields/` | — | Use `useSyncedDeviceBreakpoint` for any new device tabs |

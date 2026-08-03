@@ -26,7 +26,7 @@ This repo is an **Appscrip fork of Puck**, published as `appscrip-page-builder-c
 
 ## Before finishing a change
 
-1. Confirm existing design fields, parts, previewImage, plugin rail, and viewport sync still work.
+1. Confirm existing design fields, parts, previewImage, left content-panel arrow, and viewport sync still work.
 2. If you add a public export, add it in `packages/core/bundle/core.ts` (RSC-safe pieces only in `rsc` if needed).
 3. Use the real package name in new docs/examples: `appscrip-page-builder-core`.
 4. If you ship a feature or notable fix, add a row at the top of `FEATURE_LOG.md` (date, summary, paths, author).

@@ -3,6 +3,7 @@ import { useAppStore, useAppStoreApi } from "../../../../store";
 import {
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Globe,
   PanelLeft,
@@ -111,24 +112,12 @@ const HeaderInner = <
     (s) => s.state.ui.pluginRailVisible !== false
   );
 
+  // PanelLeft / PanelRight: content sidebars only (not the plugin icon rail).
   const toggleSidebars = useCallback(
     (sidebar: "left" | "right") => {
       const widerViewport = window.matchMedia("(min-width: 638px)").matches;
       const oppositeSideBar =
         sidebar === "left" ? "rightSideBarVisible" : "leftSideBarVisible";
-
-      // Layout button restores the Blocks rail if the arrow hid it
-      if (sidebar === "left" && !pluginRailVisible) {
-        dispatch({
-          type: "setUi",
-          ui: {
-            pluginRailVisible: true,
-            leftSideBarVisible: true,
-            ...(!widerViewport ? { rightSideBarVisible: false } : {}),
-          },
-        });
-        return;
-      }
 
       const sideBarVisible =
         sidebar === "left" ? leftSideBarVisible : rightSideBarVisible;
@@ -141,16 +130,16 @@ const HeaderInner = <
         },
       });
     },
-    [dispatch, leftSideBarVisible, rightSideBarVisible, pluginRailVisible]
+    [dispatch, leftSideBarVisible, rightSideBarVisible]
   );
 
-  // Arrow: hide only the Blocks/Outline/Audit rail (screenshot panel)
-  const hideBlocksPanel = () => {
+  // Arrow: hide/show only the Blocks / Outline / Audit icon rail.
+  // Content panel (layout/components list) is controlled by PanelLeft above.
+  const togglePluginRail = () => {
     dispatch({
       type: "setUi",
       ui: {
-        pluginRailVisible: false,
-        leftSideBarVisible: false,
+        pluginRailVisible: !pluginRailVisible,
       },
     });
   };
@@ -161,6 +150,10 @@ const HeaderInner = <
   const toggleRightLabel = useMessage("header-toggle-rightsidebar");
   const toggleMenuLabel = useMessage("header-toggle-menubar");
   const collapseBlocksLabel = useMessage("nav-collapse-leftsidebar");
+  const expandBlocksLabel = useMessage("nav-expand-leftsidebar");
+  const pluginRailToggleLabel = pluginRailVisible
+    ? collapseBlocksLabel
+    : expandBlocksLabel;
 
   return (
     <CustomHeader
@@ -186,17 +179,23 @@ const HeaderInner = <
           leftSideBarVisible,
           rightSideBarVisible,
           hidePlugins,
+          pluginRailCollapsed: !hidePlugins && !pluginRailVisible,
         })}
       >
-        {!hidePlugins && pluginRailVisible && (
+        {!hidePlugins && (
           <button
             type="button"
             className={getClassName("blocksPanelToggle")}
-            title={collapseBlocksLabel}
-            aria-label={collapseBlocksLabel}
-            onClick={hideBlocksPanel}
+            title={pluginRailToggleLabel}
+            aria-label={pluginRailToggleLabel}
+            aria-expanded={pluginRailVisible}
+            onClick={togglePluginRail}
           >
-            <ChevronLeft size={16} />
+            {pluginRailVisible ? (
+              <ChevronLeft size={16} />
+            ) : (
+              <ChevronRight size={16} />
+            )}
           </button>
         )}
         <div className={getClassName("inner")}>

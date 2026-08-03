@@ -312,8 +312,7 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
             <FrameProvider>
               <div
                 className={getLayoutClassName({
-                  leftSideBarVisible:
-                    pluginRailVisible && leftSideBarVisible,
+                  leftSideBarVisible,
                   mounted,
                   rightSideBarVisible:
                     !hasDesktopFieldsPlugin && rightSideBarVisible,
@@ -329,9 +328,7 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
                   style={layoutOptions}
                 >
                   <div className={getLayoutClassName("header")}>
-                    <Header
-                      hidePlugins={hasLegacySideBarPlugin || hideBlocksRail}
-                    />
+                    <Header hidePlugins={hasLegacySideBarPlugin} />
                   </div>
                   {pluginRailVisible && (
                     <div className={getLayoutClassName("nav")}>
@@ -367,7 +364,7 @@ export const Layout = ({ children }: { children?: ReactNode }) => {
                   <Sidebar
                     position="left"
                     sidebarRef={leftSidebarRef}
-                    isVisible={pluginRailVisible && leftSideBarVisible}
+                    isVisible={leftSideBarVisible}
                     onResize={setLeftWidth}
                     onResizeEnd={handleLeftSidebarResizeEnd}
                   >

@@ -90,8 +90,8 @@ export const defaultDictionary = {
   "plugin-outline": "Outline",
   "plugin-fields": "Fields",
   "plugin-components": "Components",
-  "nav-collapse-leftsidebar": "Hide blocks panel",
-  "nav-expand-leftsidebar": "Show blocks panel",
+  "nav-collapse-leftsidebar": "Hide plugin rail",
+  "nav-expand-leftsidebar": "Show plugin rail",
   // Layout
   "layout-maximize": "maximize",
   "layout-minimize": "minimize",

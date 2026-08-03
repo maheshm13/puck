@@ -67,43 +67,49 @@ previewImage?: string | string[]; // image URL(s)
 
 ---
 
-## 2. Hide blocks plugin rail (header arrow)
+## 2. Collapse plugin icon rail (header arrow)
 
-A small arrow in the **header** (over the left blank strip above Blocks / Outline / Audit) collapses the **plugin icon rail** and the left content panel together.
+A small arrow in the **header** (over the Blocks / Outline / Audit strip) toggles **only the narrow plugin icon rail**.
+
+The wider **content panel** (LAYOUT / component list / outline / audit content) is separate — use the header **PanelLeft** icon for that.
 
 ### UI behavior
 
-| Action                         | Effect                                                                 |
-| ------------------------------ | ---------------------------------------------------------------------- |
-| Click header collapse arrow    | Sets `pluginRailVisible: false` and `leftSideBarVisible: false`        |
-| Header **PanelLeft** (show left) | Restores the rail if it was hidden (`pluginRailVisible: true`)       |
+| Action | Effect |
+| --- | --- |
+| Click header arrow (rail open) | Sets `pluginRailVisible: false` — icon rail hides; content panel stays |
+| Click header arrow (rail closed) | Sets `pluginRailVisible: true` — icon rail shows again |
+| Header **PanelLeft** | Toggles `leftSideBarVisible` (content panel only) |
 
-No leftover blank strip when the rail is hidden (`--puck-pluginbar-width: 0`).
+When the rail is hidden, a slim expand chevron stays so you can bring it back. `--puck-pluginbar-width: 0` while collapsed.
 
 ### State
 
 ```ts
 // AppState.ui
-pluginRailVisible?: boolean; // default: true
+pluginRailVisible?: boolean; // icon rail — toggled by the header arrow (default true)
+leftSideBarVisible: boolean; // content panel — toggled by PanelLeft
 ```
 
-You normally do **not** need to set this yourself — the header controls it. Optional initial UI:
+Optional initial UI:
 
 ```tsx
 <Puck
   config={config}
   data={data}
   ui={{
-    pluginRailVisible: true, // or false to start with rail hidden
+    pluginRailVisible: true,
+    leftSideBarVisible: true,
   }}
 />
 ```
 
 ### Dictionary keys (optional overrides)
 
-| Key                        | Default label          |
-| -------------------------- | ---------------------- |
-| `nav-collapse-leftsidebar` | Hide blocks panel      |
+| Key | Default label |
+| --- | --- |
+| `nav-collapse-leftsidebar` | Hide plugin rail |
+| `nav-expand-leftsidebar` | Show plugin rail |
 
 ---
 
@@ -437,8 +443,9 @@ normalizeSurfaceValue(value)
 // Component config — drawer preview (string or string[]; carousel when > 1)
 previewImage?: string | string[];
 
-// Initial / controlled UI — plugin rail
+// Header arrow toggles icon rail; PanelLeft toggles content panel
 ui.pluginRailVisible?: boolean; // default true
+ui.leftSideBarVisible?: boolean; // default true
 
 // Field — responsive typography
 fields: { titleStyle: { type: "typography" } }

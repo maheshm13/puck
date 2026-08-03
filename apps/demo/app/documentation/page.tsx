@@ -234,11 +234,12 @@ previewImage: [
           </section>
 
           <section id="plugin-rail" className={styles["DocsPage-section"]}>
-            <h2>Hide blocks plugin rail</h2>
+            <h2>Collapse plugin icon rail</h2>
             <p>
-              A header arrow over the left strip collapses the plugin icon rail
-              and left content panel together.{" "}
-              <code>PanelLeft</code> restores the rail.
+              The header arrow toggles only the narrow Blocks / Outline / Audit{" "}
+              <strong>icon rail</strong>. The wider content panel (LAYOUT /
+              components list) stays; use the header <code>PanelLeft</code> icon
+              for that.
             </p>
             <div className={styles["DocsPage-tableWrap"]}>
               <table>
@@ -250,16 +251,16 @@ previewImage: [
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Click header collapse arrow</td>
+                    <td>Click header arrow</td>
                     <td>
-                      <code>pluginRailVisible: false</code> and{" "}
-                      <code>leftSideBarVisible: false</code>
+                      Toggles <code>pluginRailVisible</code> (content panel
+                      stays)
                     </td>
                   </tr>
                   <tr>
                     <td>Header PanelLeft</td>
                     <td>
-                      Restores rail (<code>pluginRailVisible: true</code>)
+                      Toggles <code>leftSideBarVisible</code> (content panel)
                     </td>
                   </tr>
                 </tbody>
@@ -270,7 +271,8 @@ previewImage: [
   config={config}
   data={data}
   ui={{
-    pluginRailVisible: true, // false to start collapsed
+    pluginRailVisible: true,
+    leftSideBarVisible: true,
   }}
 />`}</Pre>
           </section>
