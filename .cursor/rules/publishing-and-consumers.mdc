@@ -1,0 +1,30 @@
+---
+description: Publish and consumer-app rules for appscrip-page-builder-core
+globs: packages/core/package.json,packages/core/bundle/**/*,packages/core/scripts/**/*,README.md
+alwaysApply: false
+---
+
+# Publishing & consumers
+
+## Package
+
+- npm name: `appscrip-page-builder-core`
+- Consumers install from npm; local demo may alias via `@/core` — do not assume path aliases exist in other repos.
+- Entry points that must keep working: `.` (node-entry + polyfills), `./rsc`, `./internal`, `./puck.css`, `./no-external.css`.
+
+## After editor changes
+
+1. Build `packages/core` successfully.
+2. Bump version before publish (experimental tags are OK if that is the release channel).
+3. Consumer apps must upgrade the dependency to receive fixes — note that in PR/release notes when behavior changes.
+
+## Consumer integration checklist
+
+- Import CSS: `appscrip-page-builder-core/puck.css`
+- Same `config` for editor and `Render`
+- Prefer `useTypographyStyle` / `useSpacingStyle` / `useBooleanValue` / `useSurfaceStyle` inside component `render` so canvas viewport matches
+- Do not document `@puckeditor/core` for this fork’s install path
+
+## Node / SSR
+
+- Keep `abort-controller-polyfill` and `node-entry` wrappers working; do not remove them to “simplify” the bundle without an explicit SSR validation plan.

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   Box,
   ChevronDown,
@@ -12,6 +12,7 @@ import {
   normalizeSpacingValue,
   type SpacingBreakpoint,
 } from "../../../../lib/spacing";
+import { useSyncedDeviceBreakpoint } from "../../../../lib/use-synced-device-breakpoint";
 import { useAppStore } from "../../../../store";
 import type {
   SpacingBox,
@@ -35,6 +36,8 @@ const SIDES: { key: keyof SpacingBox; label: string }[] = [
   { key: "bottom", label: "Bottom" },
   { key: "left", label: "Left" },
 ];
+
+const SPACING_BREAKPOINTS: SpacingBreakpoint[] = ["web", "tablet", "mobile"];
 
 const DEVICE_TABS: {
   id: SpacingBreakpoint;
@@ -64,7 +67,8 @@ export const SpacingField = ({
 }: FieldPropsInternal) => {
   const value = useDeepField(name) as SpacingValue | SpacingStyles | null;
   const configSpacing = useAppStore((s) => s.config.spacing);
-  const [activeDevice, setActiveDevice] = useState<SpacingBreakpoint>("web");
+  const [activeDevice, setActiveDevice] =
+    useSyncedDeviceBreakpoint(SPACING_BREAKPOINTS);
 
   const paddingMin =
     field.type === "spacing" && typeof field.paddingMin === "number"

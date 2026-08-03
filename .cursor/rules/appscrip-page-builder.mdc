@@ -1,0 +1,32 @@
+---
+description: Appscrip Page Builder fork identity, safety, and non-breaking change rules
+alwaysApply: true
+---
+
+# Appscrip Page Builder
+
+This repo is an **Appscrip fork of Puck**, published as `appscrip-page-builder-core` (not `@puckeditor/core`). Base: Puck **0.22.2**.
+
+## Do not break
+
+- Keep the public contract: `Config` → `<Puck>` → JSON `Data` → `<Render>` / `/rsc`.
+- Prefer additive APIs. Avoid renaming/removing exports, field types, props, or data shapes consumers already use.
+- Saved page JSON must stay loadable. New fields must normalize legacy / missing values.
+- Do not “clean up” upstream Puck internals unless required for a bug fix.
+- Do not change package `name` / export map casually — consumers depend on `appscrip-page-builder-core` and `./puck.css`, `./rsc`, `./internal`.
+
+## Where work belongs
+
+| Change | Location |
+| --- | --- |
+| Editor / fields / hooks | `packages/core` |
+| Fork feature docs | `packages/core/CUSTOM_FEATURES.md`, `FIELD-PARTS.md` |
+| Playground / examples | `apps/demo` (Hero is the fork showcase) |
+| Publishable package | `packages/core/package.json` → `appscrip-page-builder-core` |
+
+## Before finishing a change
+
+1. Confirm existing design fields, parts, previewImage, plugin rail, and viewport sync still work.
+2. If you add a public export, add it in `packages/core/bundle/core.ts` (RSC-safe pieces only in `rsc` if needed).
+3. Use the real package name in new docs/examples: `appscrip-page-builder-core`.
+4. If you ship a feature or notable fix, add a row at the top of `FEATURE_LOG.md` (date, summary, paths, author).

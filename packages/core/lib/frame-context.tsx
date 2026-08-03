@@ -41,3 +41,7 @@ export const useCanvasFrame = (): FrameContextType => {
 
   return context;
 };
+
+/** Same as `useCanvasFrame`, but returns `null` outside `FrameProvider` (e.g. AutoField demos). */
+export const useOptionalCanvasFrame = (): FrameContextType | null =>
+  useContext(FrameContext);

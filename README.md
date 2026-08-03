@@ -1,111 +1,218 @@
-<br /><br /><br />
+# Appscrip Page Builder
 
-<div align="center">
+**The visual editor for React** — Appscrip fork of [Puck](https://github.com/puckeditor/puck), published as [`appscrip-page-builder-core`](https://www.npmjs.com/package/appscrip-page-builder-core).
 
-<a href="https://puckeditor.com?utm_source=readme&utm_medium=code&utm_campaign=repo&utm_contents=logo">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/die3nptcg/image/upload/Puck_Logo_White_RGB_j2rwgg.svg" height="100px" aria-label="Puck logo">
-    <img src="https://res.cloudinary.com/die3nptcg/image/upload/Puck_Logo_Black_RGB_dqsjag.svg" height="100px" aria-label="Puck logo">
-  </picture>
-</a>
+Build drag-and-drop page editing experiences with your own React components. You own the data; there is no vendor lock-in.
 
-_The visual editor for React_
+| | |
+| --- | --- |
+| **npm** | [`appscrip-page-builder-core`](https://www.npmjs.com/package/appscrip-page-builder-core) |
+| **Current version** | `0.1.3-experimental` |
+| **Based on** | `@puckeditor/core` **0.22.2** |
+| **License** | MIT |
 
-[Documentation](https://puckeditor.com/docs?utm_source=readme&utm_medium=code&utm_campaign=repo&utm_contents=docs_link) • [Demo](https://demo.puckeditor.com/edit?utm_source=readme&utm_medium=code&utm_campaign=repo&utm_contents=demo_link) • [Discord](https://discord.gg/V9mDAhuxyZ) • [Contributing](https://github.com/puckeditor/puck/blob/main/CONTRIBUTING.md)
+## What is this?
 
-⭐️ Enjoying Puck? Please [leave a star](https://github.com/puckeditor/puck)!
+This package is a modular visual editor for React (including Next.js). Same core idea as upstream Puck:
 
-<br />
+1. Define a **config** (your components + fields + `render`)
+2. Author pages in the **`<Puck>`** editor
+3. Persist JSON **data**
+4. Publish with **`<Render>`** (or the RSC entry)
 
-[![GIF showing a page being created in the Puck Editor, with components being added, arranged, and customized in real time](https://github.com/user-attachments/assets/25e1ae25-ca5e-450f-afa0-01816830b731)](https://demo.puckeditor.com/edit)
+On top of Puck 0.22.2, this fork adds TFM / Appscrip features for richer design controls, block previews, UI polish, and part-based field selection. See [Custom features](#custom-features) below.
 
-</div>
+## Install
 
-## What is Puck?
+```sh
+npm i appscrip-page-builder-core
+# or
+yarn add appscrip-page-builder-core
+```
 
-Puck is a modular, open-source visual editor for React.js. You can use Puck to build custom drag-and-drop experiences with your own application and React components.
+Import styles once in your app:
 
-Because Puck is just a React component, it plays well with all React.js environments, including Next.js. You own your data and there’s no vendor lock-in.
-
-Puck is also [licensed under MIT](https://github.com/puckeditor/puck?tab=MIT-1-ov-file#readme), making it suitable for both internal systems and commercial applications.
+```ts
+import "appscrip-page-builder-core/puck.css";
+```
 
 ## Quick start
 
-Install the package:
-
-```sh
-npm i @puckeditor/core --save # or npx create-puck-app my-app
-```
-
-Render the editor:
+### Editor
 
 ```jsx
 // Editor.jsx
-import { Puck } from "@puckeditor/core";
+import { Puck } from "appscrip-page-builder-core";
+import "appscrip-page-builder-core/puck.css";
 
-// Create Puck component config
 const config = {
   components: {
     HeadingBlock: {
+      label: "Heading",
       fields: {
-        children: {
-          type: "text",
-        },
+        children: { type: "text" },
       },
-      render: ({ children }) => {
-        return <h1>{children}</h1>;
+      defaultProps: {
+        children: "Hello world",
       },
+      render: ({ children }) => <h1>{children}</h1>,
     },
   },
 };
 
-// Describe the initial data
 const initialData = {};
 
-// Save the data to your database
-const save = (data) => {};
+const save = (data) => {
+  // Persist to your API / database
+};
 
-// Render Puck editor
 export function Editor() {
   return <Puck config={config} data={initialData} onPublish={save} />;
 }
 ```
 
-Render the page:
+### Published page
 
 ```jsx
 // Page.jsx
-import { Render } from "@puckeditor/core";
+import { Render } from "appscrip-page-builder-core";
 
-export function Page() {
+export function Page({ data }) {
   return <Render config={config} data={data} />;
 }
 ```
 
-## Recipes
+### RSC (React Server Components)
 
-Use `create-puck-app` to quickly spin up a a pre-configured app based on our provided [recipes](https://github.com/puckeditor/puck/tree/main/recipes):
-
-```sh
-npx create-puck-app my-app
+```ts
+import { Render } from "appscrip-page-builder-core/rsc";
 ```
 
-Available recipes include:
+## Custom features
 
-- [**next**](https://github.com/puckeditor/puck/tree/main/recipes/next): Next.js example, using App Router and static page generation
-- [**react-router**](https://github.com/puckeditor/puck/tree/main/recipes/react-router): React Router v7 app example, using dynamic routes to create pages at any level
+Full details: [`packages/core/CUSTOM_FEATURES.md`](./packages/core/CUSTOM_FEATURES.md) and [`FIELD-PARTS.md`](./FIELD-PARTS.md).
 
-## Community
+### 1. Block preview image (`previewImage`)
 
-- [Discord server](https://discord.gg/D9e4E3MQVZ) for discussions
-- [awesome-puck](https://github.com/puckeditor/awesome-puck) community repo for plugins, custom fields & more
+Optional image URL on a component config. Shows an info icon in the Blocks drawer; hover reveals the preview.
 
-## Get support
+```ts
+Hero: {
+  label: "Hero",
+  previewImage: "https://your-cdn.com/previews/hero.png",
+  fields: { /* ... */ },
+  render: (props) => { /* ... */ },
+}
+```
 
-If you have any questions about Puck, please open a [GitHub issue](https://github.com/puckeditor/puck/issues) or join us on [Discord](https://discord.gg/D9e4E3MQVZ).
+### 2. Collapse plugin rail (`pluginRailVisible`)
 
-Or [book a discovery call](https://app.cal.com/chrisvxd/puck-enquiry/) for hands-on support and consultancy.
+Header control collapses the left plugin icon rail and left panel together (`--puck-pluginbar-width: 0` when hidden). Optional is `true`.
+
+```tsx
+<Puck
+  config={config}
+  data={data}
+  ui={{ pluginRailVisible: true }}
+  onPublish={save}
+/>
+```
+
+### 3. Design fields
+
+Responsive field types for styling. Prefer the `use*` hooks in the editor so values follow the canvas viewport switcher.
+
+| Field type | Breakpoints | Controls | Hook |
+| --- | --- | --- | --- |
+| `typography` | web / tablet / mobile | color, fontSize, fontWeight, textDecoration, textAlign, textTransform | `useTypographyStyle` |
+| `spacing` | web / tablet / mobile | padding + margin (top/right/bottom/left) | `useSpacingStyle` |
+| `boolean` | web / mobile | true / false per device | `useBooleanValue` |
+| `surface` | web / tablet / mobile | solid/gradient background + border | `useSurfaceStyle` |
+
+```jsx
+import {
+  useTypographyStyle,
+  useSpacingStyle,
+  useBooleanValue,
+  useSurfaceStyle,
+} from "appscrip-page-builder-core";
+
+render: ({ title, titleStyle, sectionSpacing, showSubtitle, sectionStyle }) => {
+  const titleCss = useTypographyStyle(titleStyle);
+  const spacingCss = useSpacingStyle(sectionSpacing);
+  const visible = useBooleanValue(showSubtitle);
+  const surfaceCss = useSurfaceStyle(sectionStyle);
+
+  return (
+    <section style={{ ...spacingCss, ...surfaceCss }}>
+      <h1 style={titleCss}>{title}</h1>
+      {visible ? <p>Subtitle</p> : null}
+    </section>
+  );
+};
+```
+
+Optional project-wide ranges on config:
+
+```ts
+const config = {
+  typography: { fontSizeMin: 1, fontSizeMax: 90 },
+  spacing: {
+    paddingMin: 0,
+    paddingMax: 200,
+    marginMin: 0,
+    marginMax: 200,
+  },
+  components: { /* ... */ },
+};
+```
+
+### 4. Field parts (region-based selection)
+
+Tag fields to visible regions of a component. Click a region on the canvas to narrow the fields panel to those fields only.
+
+1. Declare `parts` on the component config  
+2. Tag fields with `part: "heading"` (etc.)  
+3. Spread `{...puck.part("heading")}` on the matching DOM nodes  
+
+See [`FIELD-PARTS.md`](./FIELD-PARTS.md). Demo: `apps/demo/config/blocks/Hero`.
+
+## Local development
+
+This is a Yarn + Turborepo monorepo. Node `>=20`.
+
+```sh
+yarn
+cd apps/demo
+yarn dev
+```
+
+Useful paths:
+
+| Path | Purpose |
+| --- | --- |
+| `packages/core` | Publishable editor package |
+| `apps/demo` | Full playground + `/documentation` |
+| `apps/docs` | Upstream-style docs site |
+| `recipes/` | Next.js / React Router starters |
+
+## Package exports
+
+| Import | Use |
+| --- | --- |
+| `appscrip-page-builder-core` | Client editor (`Puck`, `Render`, fields, hooks, plugins) |
+| `appscrip-page-builder-core/rsc` | Server-safe `Render` + data helpers |
+| `appscrip-page-builder-core/puck.css` | Full editor styles |
+| `appscrip-page-builder-core/no-external.css` | Styles without external font imports |
+
+## Upstream
+
+Based on [Puck](https://puckeditor.com) by the [Puck contributors](https://github.com/puckeditor/puck). Upstream docs and demos remain useful for core editor concepts (config, data, plugins, overrides, slots).
+
+- [Puck documentation](https://puckeditor.com/docs)
+- [Puck demo](https://demo.puckeditor.com/edit)
+- [Puck GitHub](https://github.com/puckeditor/puck)
 
 ## License
 
-MIT © [The Puck Contributors](https://github.com/puckeditor/puck/graphs/contributors)
+MIT © [The Puck Contributors](https://github.com/puckeditor/puck/graphs/contributors) and Appscrip.

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   ChevronDown,
   Monitor,
@@ -11,6 +11,7 @@ import {
   normalizeTypographyValue,
   type TypographyBreakpoint,
 } from "../../../../lib/typography";
+import { useSyncedDeviceBreakpoint } from "../../../../lib/use-synced-device-breakpoint";
 import { useAppStore } from "../../../../store";
 import type { TypographyStyles, TypographyValue } from "../../../../types";
 import { FieldPropsInternal } from "../..";
@@ -23,6 +24,12 @@ const getInputClassName = getClassNameFactory("Input", inputStyles);
 
 const DEFAULT_FONT_SIZE_MIN = 1;
 const DEFAULT_FONT_SIZE_MAX = 90;
+
+const TYPOGRAPHY_BREAKPOINTS: TypographyBreakpoint[] = [
+  "web",
+  "tablet",
+  "mobile",
+];
 
 const FONT_WEIGHT_OPTIONS = [
   100, 200, 300, 400, 500, 600, 700, 800, 900,
@@ -98,8 +105,9 @@ export const TypographyField = ({
 }: FieldPropsInternal) => {
   const value = useDeepField(name) as TypographyValue | TypographyStyles | null;
   const configTypography = useAppStore((s) => s.config.typography);
-  const [activeDevice, setActiveDevice] =
-    useState<TypographyBreakpoint>("web");
+  const [activeDevice, setActiveDevice] = useSyncedDeviceBreakpoint(
+    TYPOGRAPHY_BREAKPOINTS
+  );
 
   const fontSizeMin =
     field.type === "typography" && typeof field.fontSizeMin === "number"

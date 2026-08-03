@@ -1,16 +1,19 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Monitor, Smartphone, ToggleLeft } from "lucide-react";
 import getClassNameFactory from "../../../../lib/get-class-name-factory";
 import {
   normalizeBooleanValue,
   type BooleanBreakpoint,
 } from "../../../../lib/boolean";
+import { useSyncedDeviceBreakpoint } from "../../../../lib/use-synced-device-breakpoint";
 import type { BooleanValue } from "../../../../types";
 import { FieldPropsInternal } from "../..";
 import { useDeepField } from "../../lib/use-deep-field";
 import styles from "./styles.module.css";
 
 const getClassName = getClassNameFactory("BooleanField", styles);
+
+const BOOLEAN_BREAKPOINTS: BooleanBreakpoint[] = ["web", "mobile"];
 
 const DEVICE_TABS: {
   id: BooleanBreakpoint;
@@ -32,7 +35,8 @@ export const BooleanField = ({
   readOnly,
 }: FieldPropsInternal) => {
   const value = useDeepField(name) as BooleanValue | boolean | null;
-  const [activeDevice, setActiveDevice] = useState<BooleanBreakpoint>("web");
+  const [activeDevice, setActiveDevice] =
+    useSyncedDeviceBreakpoint(BOOLEAN_BREAKPOINTS);
 
   const responsiveValue = useMemo(
     () => normalizeBooleanValue(value),

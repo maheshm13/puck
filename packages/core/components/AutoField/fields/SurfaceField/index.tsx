@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   ChevronDown,
   Monitor,
@@ -12,6 +12,7 @@ import {
   normalizeSurfaceValue,
   type SurfaceBreakpoint,
 } from "../../../../lib/surface";
+import { useSyncedDeviceBreakpoint } from "../../../../lib/use-synced-device-breakpoint";
 import type { SurfaceStyles, SurfaceValue } from "../../../../types";
 import { FieldPropsInternal } from "../..";
 import { useDeepField } from "../../lib/use-deep-field";
@@ -25,6 +26,8 @@ const DEFAULT_BORDER_WIDTH_MIN = 0;
 const DEFAULT_BORDER_WIDTH_MAX = 20;
 const DEFAULT_BORDER_RADIUS_MIN = 0;
 const DEFAULT_BORDER_RADIUS_MAX = 100;
+
+const SURFACE_BREAKPOINTS: SurfaceBreakpoint[] = ["web", "tablet", "mobile"];
 
 const DEVICE_TABS: {
   id: SurfaceBreakpoint;
@@ -69,7 +72,8 @@ export const SurfaceField = ({
   readOnly,
 }: FieldPropsInternal) => {
   const value = useDeepField(name) as SurfaceValue | SurfaceStyles | null;
-  const [activeDevice, setActiveDevice] = useState<SurfaceBreakpoint>("web");
+  const [activeDevice, setActiveDevice] =
+    useSyncedDeviceBreakpoint(SURFACE_BREAKPOINTS);
 
   const borderWidthMin =
     field.type === "surface" && typeof field.borderWidthMin === "number"

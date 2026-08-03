@@ -1,0 +1,31 @@
+---
+description: Safe patterns when changing packages/core editor, store, DnD, and Render
+globs: packages/core/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Core editor safety (`packages/core`)
+
+## Architecture boundaries
+
+- Mutate editor state only via reducer actions / `setUi` — do not hand-edit `indexes`.
+- Rebuild indexes through existing `walkAppState` / data helpers; do not invent a parallel tree model.
+- Keep **edit** path (`Puck` / DropZone / field transforms) and **publish** path (`Render` / `ServerRender`) both working for the same config + data.
+- Slots (`type: "slot"`) are preferred; legacy `zones` + `DropZone` must keep working or stay migratable via `migrate()`.
+
+## Extensibility (prefer these)
+
+- Plugins, `overrides`, `fieldTransforms`, `resolveData` / `resolveFields` / `resolvePermissions` — extend here before forking Layout.
+- CSS: CSS Modules + SUIT-style names via `getClassNameFactory`. No global selectors that can break host apps.
+- Avoid `any`. Do not weaken public types to silence errors.
+
+## High-risk areas — extra care
+
+`store/`, `reducer/`, `lib/data/`, `lib/dnd/`, `DropZone/`, `DraggableComponent/`, `Puck/components/Preview`, `Render/`, `ServerRender/`, `bundle/*`.
+
+If you touch these: keep undo/history, selection, drag-and-drop, iframe preview, and permissions behavior intact.
+
+## Tests
+
+- Add or update tests next to the unit under `__tests__` for reducer/data/helpers.
+- Do not delete snapshots or tests to make a change pass without understanding the UI impact.

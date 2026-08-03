@@ -29,6 +29,14 @@ export * from "../lib/typography";
 export * from "../lib/spacing";
 export * from "../lib/boolean";
 export * from "../lib/surface";
+export {
+  useSyncedDeviceBreakpoint,
+  widthToDesignBreakpoint,
+  constrainDesignBreakpoint,
+  findViewportForBreakpoint,
+  DESIGN_BREAKPOINTS,
+  type DesignBreakpoint,
+} from "../lib/use-synced-device-breakpoint";
 export { setDeep } from "../lib/data/set-deep";
 export { walkTree } from "../lib/data/walk-tree";
 export {

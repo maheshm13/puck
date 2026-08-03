@@ -1,0 +1,33 @@
+# Feature log (Appscrip Page Builder)
+
+Track features and notable fixes added to **Appscrip Page Builder** (`appscrip-page-builder-core`) here.
+
+**Rules for every developer**
+
+1. When you add or change a feature, **add a new row at the top** of the table (newest first).
+2. Keep it short: what shipped, where it lives, who did it, when.
+3. Link deeper docs (`CUSTOM_FEATURES.md`, `FIELD-PARTS.md`, PRs) in the Notes column when useful.
+4. Do **not** use this file for upstream Puck releases — that stays in `CHANGELOG.md`.
+
+| Date | Feature | Summary | Main paths | Author | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 2026-08-03 | Design-field ↔ canvas viewport sync | Web / Tablet / Mobile tabs in design fields also switch the editor canvas viewport (two-way). Shared hook for future fields. | `packages/core/lib/use-synced-device-breakpoint.ts`, design field components under `AutoField/fields/` | — | Use `useSyncedDeviceBreakpoint` for any new device tabs |
+| 2026-08-03 | Cursor rules | Project rules so AI/devs avoid breaking editor, fields, and publish flow | `.cursor/rules/*.mdc` | — | Always-on + core / design-fields / publishing |
+| 2026-08-03 | README refresh | Root README updated for `appscrip-page-builder-core` (install, custom features, exports) | `README.md` | — | Replaces upstream Puck-only readme |
+| 2026-07 | Field parts | Click canvas regions to narrow the fields panel (`parts` + `field.part` + `puck.part()`) | `packages/core/lib/parts.ts`, `FIELD-PARTS.md`, Hero demo | — | See `FIELD-PARTS.md` |
+| 2026-07 | Design fields | Responsive `typography`, `spacing`, `boolean`, `surface` fields + helpers | `packages/core/lib/{typography,spacing,boolean,surface}.ts`, `AutoField/fields/*` | — | See `CUSTOM_FEATURES.md` |
+| 2026-07 | `previewImage` | Block preview image in the drawer on hover | `Drawer/`, `ComponentList/`, `Config.previewImage` | — | `CUSTOM_FEATURES.md` §1 |
+| 2026-07 | Plugin rail collapse | Header control hides plugin rail + left panel (`pluginRailVisible`) | `Header/`, `Layout/`, `AppState.ui` | — | `CUSTOM_FEATURES.md` §2 |
+| 2026-07 | Node / SSR polyfills | `node-entry` + AbortController/Event polyfills for consumer SSR | `bundle/abort-controller-polyfill.ts`, `scripts/write-node-entries.mjs` | — | Published as `appscrip-page-builder-core` |
+
+## How to add an entry (copy this)
+
+```md
+| YYYY-MM-DD | Short name | One-line what & why | key/paths | Your name | Optional doc/PR link |
+```
+
+## Related docs
+
+- Custom APIs: [`packages/core/CUSTOM_FEATURES.md`](./packages/core/CUSTOM_FEATURES.md)
+- Field parts: [`FIELD-PARTS.md`](./FIELD-PARTS.md)
+- Upstream releases: [`CHANGELOG.md`](./CHANGELOG.md)

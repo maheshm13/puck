@@ -1,0 +1,36 @@
+---
+description: Rules for responsive design fields and canvas viewport sync
+globs: packages/core/components/AutoField/fields/**/*.{ts,tsx},packages/core/lib/{typography,spacing,boolean,surface,use-synced-device-breakpoint,parts}.ts
+alwaysApply: false
+---
+
+# Design fields & viewport sync
+
+Fork field types: `typography`, `spacing`, `boolean`, `surface`. Related: `previewImage`, `pluginRailVisible`, field `parts`.
+
+## Adding a new responsive field
+
+1. Add types on `BaseField` / `Field` union in `packages/core/types/Fields.ts`.
+2. Implement UI under `components/AutoField/fields/<Name>Field/`.
+3. Register in `AutoField` `defaultFields` (and allow `overrides.fieldTypes`).
+4. Add `normalize*`, `*ToStyle` / resolve helper, and a `use*` hook that reads **canvas** viewport width when editor `status === "READY"`.
+5. **Must** use `useSyncedDeviceBreakpoint(availableBreakpoints)` for device tabs — never a lone `useState` for Web/Tablet/Mobile.
+6. Export helpers from `bundle/core.ts`.
+7. Document in `CUSTOM_FEATURES.md`. Demo on Hero when useful.
+
+## Breakpoint contract (do not drift)
+
+- Width map: `<768` mobile, `<1024` tablet, else web (`100%` → web).
+- Boolean is web/mobile only; tablet canvas → web tab via `constrainDesignBreakpoint`.
+- Sidebar tabs ↔ canvas viewport stay two-way via `useSyncedDeviceBreakpoint`.
+- Reuse that hook for future fields so sync cannot silently diverge.
+
+## Parts (`FIELD-PARTS.md`)
+
+- Opt-in: `parts` + `field.part` + `{...puck.part(name, index?)}`.
+- Untagged fields stay component-level. Do not break components with no `parts`.
+- Nested components in slots must still select themselves (parts do not swallow them).
+
+## Value safety
+
+- Always `normalize*` before read/write so legacy flat values and partial objects do not crash the panel or canvas.
