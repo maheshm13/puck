@@ -37,7 +37,7 @@ parts: {
 | key          | type           | notes                                                |
 | ------------ | -------------- | ---------------------------------------------------- |
 | `label`      | `string`       | Shown on the part's row. Defaults to the object key.  |
-| `labelIcon`  | `ReactElement` | Optional. Falls back to a generic icon.               |
+| `labelIcon`  | `ReactElement` | Optional. Falls back to Lucide `Component` if omitted. |
 | `visible`    | `boolean`      | `false` hides the part **and its fields** entirely.   |
 
 ### 2. Tag the fields — `part`

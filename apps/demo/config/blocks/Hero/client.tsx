@@ -4,8 +4,6 @@ import { ComponentConfig } from "@/core/types";
 import { quotes } from "./quotes";
 import { AutoField, FieldLabel, RichTextMenu } from "@/core";
 import {
-  AlignLeft,
-  Baseline,
   Image as ImageIcon,
   Link2,
   MousePointerClick,
@@ -34,11 +32,14 @@ export const Hero: ComponentConfig<{
    * Selectable regions of the Hero. Select the Hero on the canvas, then click one of
    * these regions to narrow the fields panel to just its fields. Fields left untagged
    * (align, padding, sectionSpacing, sectionStyle) stay at component level.
+   *
+   * Parts without `labelIcon` (Subtitle, Description) use the built-in default
+   * Lucide `Component` icon — use those rows to verify the fallback UX.
    */
   parts: {
     heading: { label: "Heading", labelIcon: <Type size={16} /> },
-    subtitle: { label: "Subtitle", labelIcon: <Baseline size={16} /> },
-    body: { label: "Description", labelIcon: <AlignLeft size={16} /> },
+    subtitle: { label: "Subtitle" }, // default icon (no labelIcon)
+    body: { label: "Description" }, // default icon (no labelIcon)
     buttons: { label: "Buttons", labelIcon: <MousePointerClick size={16} /> },
     image: { label: "Image", labelIcon: <ImageIcon size={16} /> },
   },

@@ -19,7 +19,7 @@ import {
 import { useRegisterFieldsSlice } from "../../../../store/slices/fields";
 import { useShallow } from "zustand/react/shallow";
 import { StoreApi } from "zustand";
-import { ChevronLeft, ChevronRight, SquareDashed } from "lucide-react";
+import { ChevronLeft, ChevronRight, Component } from "lucide-react";
 import {
   buildPartLayout,
   getArrayFieldId,
@@ -29,6 +29,9 @@ import {
 
 const getClassName = getClassNameFactory("PuckFields", styles);
 const getPartClassName = getClassNameFactory("PuckFieldsPart", styles);
+
+/** Default part row icon when config does not pass `parts[name].labelIcon`. */
+const DefaultPartIcon = <Component size={16} />;
 
 /** Stable identity, so the layout memo isn't invalidated on every store change. */
 const EMPTY_FIELDS: Partial<FieldsType> = {};
@@ -207,7 +210,7 @@ const PartRow = ({
     onClick={() => onSelect(group.name)}
   >
     <div className={getPartClassName("rowIcon")}>
-      {group.labelIcon ?? <SquareDashed size={16} />}
+      {group.labelIcon ?? DefaultPartIcon}
     </div>
     <div className={getPartClassName("rowLabel")}>{group.label}</div>
     <div className={getPartClassName("rowCount")}>{group.fieldNames.length}</div>
@@ -232,7 +235,7 @@ const PartHeader = ({
       <ChevronLeft size={16} />
     </button>
     <div className={getPartClassName("headerIcon")}>
-      {group.labelIcon ?? <SquareDashed size={16} />}
+      {group.labelIcon ?? DefaultPartIcon}
     </div>
     <div className={getPartClassName("headerLabel")}>{group.label}</div>
   </div>
