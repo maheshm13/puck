@@ -29,6 +29,10 @@ export * from "../lib/typography";
 export * from "../lib/spacing";
 export * from "../lib/boolean";
 export * from "../lib/surface";
+export { useTypographyStyle } from "../lib/use-typography-style";
+export { useSpacingStyle } from "../lib/use-spacing-style";
+export { useBooleanValue } from "../lib/use-boolean-value";
+export { useSurfaceStyle } from "../lib/use-surface-style";
 export {
   useSyncedDeviceBreakpoint,
   widthToDesignBreakpoint,

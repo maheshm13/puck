@@ -1,14 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { ReactNode } from "react";
+import React, { ReactNode, type CSSProperties } from "react";
 import styles from "./styles.module.css";
 import { getClassNameFactory } from "@/core/lib";
 import { Button } from "@/core/components/Button";
 import { Section } from "../../components/Section";
-import { PuckComponent, RichText, Slot, BooleanValue, SpacingValue, SurfaceValue, TypographyValue } from "@/core/types";
-import { useTypographyStyle } from "@/core/lib/typography";
-import { useSpacingStyle } from "@/core/lib/spacing";
-import { useBooleanValue } from "@/core/lib/boolean";
-import { useSurfaceStyle } from "@/core/lib/surface";
+import {
+  PuckComponent,
+  RichText,
+  Slot,
+  BooleanValue,
+  SpacingValue,
+  SurfaceValue,
+  TypographyValue,
+} from "@/core/types";
+import { typographyToStyle } from "@/core/lib/typography";
+import { spacingToStyle } from "@/core/lib/spacing";
+import { resolveBooleanValue } from "@/core/lib/boolean";
+import { surfaceToStyle } from "@/core/lib/surface";
 
 const getClassName = getClassNameFactory("Hero", styles);
 
@@ -36,27 +44,32 @@ export type HeroProps = {
   }[];
 };
 
-export const Hero: PuckComponent<HeroProps> = ({
+type HeroRenderProps = Parameters<PuckComponent<HeroProps>>[0];
+
+export type HeroViewProps = HeroRenderProps & {
+  resolvedTitleStyle: CSSProperties;
+  resolvedSubtitleStyle: CSSProperties;
+  resolvedSectionSpacing: CSSProperties;
+  resolvedSectionStyle: CSSProperties;
+  isSubtitleVisible: boolean;
+};
+
+/** Presentational Hero — safe for RSC when styles are pre-resolved. */
+export const HeroView = ({
   align,
   title,
-  titleStyle,
   subtitle,
-  subtitleStyle,
-  showSubtitle,
   description,
   buttons,
   padding,
-  sectionSpacing,
-  sectionStyle,
   image,
   puck,
-}) => {
-  const resolvedTitleStyle = useTypographyStyle(titleStyle);
-  const resolvedSubtitleStyle = useTypographyStyle(subtitleStyle);
-  const resolvedSectionSpacing = useSpacingStyle(sectionSpacing);
-  const resolvedSectionStyle = useSurfaceStyle(sectionStyle);
-  const isSubtitleVisible = useBooleanValue(showSubtitle);
-
+  resolvedTitleStyle,
+  resolvedSubtitleStyle,
+  resolvedSectionSpacing,
+  resolvedSectionStyle,
+  isSubtitleVisible,
+}: HeroViewProps) => {
   return (
     <Section
       className={getClassName({
@@ -149,6 +162,31 @@ export const Hero: PuckComponent<HeroProps> = ({
         )}
       </div>
     </Section>
+  );
+};
+
+/**
+ * RSC / published render — pure helpers only (defaults to web breakpoint).
+ * Editor config should use `HeroInteractive` so canvas viewports stay in sync.
+ */
+export const Hero: PuckComponent<HeroProps> = (props) => {
+  const {
+    titleStyle,
+    subtitleStyle,
+    showSubtitle,
+    sectionSpacing,
+    sectionStyle,
+  } = props;
+
+  return (
+    <HeroView
+      {...props}
+      resolvedTitleStyle={typographyToStyle(titleStyle)}
+      resolvedSubtitleStyle={typographyToStyle(subtitleStyle)}
+      resolvedSectionSpacing={spacingToStyle(sectionSpacing)}
+      resolvedSectionStyle={surfaceToStyle(sectionStyle)}
+      isSubtitleVisible={resolveBooleanValue(showSubtitle)}
+    />
   );
 };
 

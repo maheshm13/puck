@@ -1,4 +1,8 @@
 module.exports = {
   reactStrictMode: true,
-  transpilePackages: ["@puckeditor/core", "lucide-react"],
+  transpilePackages: [
+    "@puckeditor/core",
+    "appscrip-page-builder-core",
+    "lucide-react",
+  ],
 };

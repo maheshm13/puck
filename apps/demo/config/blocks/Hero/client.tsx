@@ -10,7 +10,8 @@ import {
   Quote,
   Type,
 } from "lucide-react";
-import HeroComponent, { HeroProps } from "./Hero";
+import { type HeroProps } from "./Hero";
+import HeroInteractive from "./HeroInteractive";
 import { heroRenderFields } from "./render-fields";
 
 export const Hero: ComponentConfig<{
@@ -396,5 +397,5 @@ export const Hero: ComponentConfig<{
       delete: data.props.quote?.index !== 7,
     };
   },
-  render: HeroComponent,
+  render: HeroInteractive,
 };

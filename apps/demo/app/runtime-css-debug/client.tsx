@@ -1,6 +1,6 @@
 "use client";
 
-import { Puck } from "@/core-dist";
+import { Puck } from "@/core";
 import type { ReactNode } from "react";
 
 const config: any = {
