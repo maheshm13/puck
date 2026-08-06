@@ -1,6 +1,6 @@
 {
   "name": "appscrip-page-builder-core",
-  "version": "0.1.4-experimental",
+  "version": "0.1.5-experimental",
   "description": "The open-source visual editor for React (Appscrip fork)",
   "repository": "maheshm13/puck",
   "bugs": "https://github.com/maheshm13/puck/issues",
