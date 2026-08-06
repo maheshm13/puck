@@ -37,6 +37,12 @@ export const defaultDictionary = {
   "drawer-item-preview-previous": "Previous preview image",
   "drawer-item-preview-next": "Next preview image",
   "drawer-item-preview-position": "Image {current} of {total}",
+  "drawer-search-placeholder": "Search blocks",
+  "drawer-search-clear": "Clear search",
+  "drawer-search-empty": "No blocks match “{query}”",
+  "drawer-search-result-singular": "{count} block",
+  "drawer-search-result-plural": "{count} blocks",
+  "drawer-empty": "No blocks available",
   // Canvas
   "canvas-noconfig": "No configuration for {type}",
   // Fields

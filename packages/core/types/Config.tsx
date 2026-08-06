@@ -66,6 +66,12 @@ type ComponentConfigInternal<
    * Pass a string for one image (legacy) or a string[] for a carousel (arrows when > 1).
    */
   previewImage?: string | string[];
+  /**
+   * Extra terms matched by the Blocks drawer search, for synonyms the label
+   * doesn't carry — e.g. `["hero", "banner"]` on a component labelled
+   * "Above the fold".
+   */
+  keywords?: string[];
   defaultProps?: FieldProps;
   fields?: Fields<FieldProps, UserField>;
   /**

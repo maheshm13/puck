@@ -219,6 +219,7 @@ export const DrawerItemInner = ({
   children,
   name,
   label,
+  subtitle,
   dragRef,
   isDragDisabled,
   previewImage,
@@ -226,6 +227,7 @@ export const DrawerItemInner = ({
   children?: (props: { children: ReactNode; name: string }) => ReactElement;
   name: string;
   label?: string;
+  subtitle?: string;
   dragRef?: Ref<any>;
   isDragDisabled?: boolean;
   previewImage?: PreviewImageValue;
@@ -255,7 +257,14 @@ export const DrawerItemInner = ({
       <CustomInner name={name}>
         <div className={getClassNameItem("draggableWrapper")}>
           <div className={getClassNameItem("draggable")}>
-            <div className={getClassNameItem("name")}>{label ?? name}</div>
+            {subtitle ? (
+              <div className={getClassNameItem("text")}>
+                <div className={getClassNameItem("name")}>{label ?? name}</div>
+                <div className={getClassNameItem("subtitle")}>{subtitle}</div>
+              </div>
+            ) : (
+              <div className={getClassNameItem("name")}>{label ?? name}</div>
+            )}
             <div className={getClassNameItem("actions")}>
               {previewImages.length > 0 ? (
                 <DrawerItemPreview
@@ -284,6 +293,7 @@ const DrawerItemDraggable = ({
   children,
   name,
   label,
+  subtitle,
   id,
   isDragDisabled,
   previewImage,
@@ -291,6 +301,7 @@ const DrawerItemDraggable = ({
   children?: (props: { children: ReactNode; name: string }) => ReactElement;
   name: string;
   label?: string;
+  subtitle?: string;
   id: string;
   isDragDisabled?: boolean;
   previewImage?: PreviewImageValue;
@@ -308,6 +319,7 @@ const DrawerItemDraggable = ({
         <DrawerItemInner
           name={name}
           label={label}
+          subtitle={subtitle}
           previewImage={previewImage}
         >
           {children}
@@ -317,6 +329,7 @@ const DrawerItemDraggable = ({
         <DrawerItemInner
           name={name}
           label={label}
+          subtitle={subtitle}
           dragRef={ref}
           isDragDisabled={isDragDisabled}
           previewImage={previewImage}
@@ -333,6 +346,7 @@ const DrawerItem = ({
   children,
   id,
   label,
+  subtitle,
   index,
   isDragDisabled,
   previewImage,
@@ -341,6 +355,8 @@ const DrawerItem = ({
   children?: (props: { children: ReactNode; name: string }) => ReactElement;
   id?: string;
   label?: string;
+  /** Secondary line under the label, e.g. the category a search result came from. */
+  subtitle?: string;
   index?: number; // TODO deprecate
   isDragDisabled?: boolean;
   previewImage?: PreviewImageValue;
@@ -367,6 +383,7 @@ const DrawerItem = ({
       <DrawerItemDraggable
         name={name}
         label={label}
+        subtitle={subtitle}
         id={dynamicId}
         isDragDisabled={isDragDisabled}
         previewImage={previewImage}

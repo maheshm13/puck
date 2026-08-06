@@ -7,6 +7,7 @@ import { ComponentDataOptionalId, Content, Data } from "./../Data";
 import { Overrides } from "./Overrides";
 import { FieldTransforms } from "./FieldTransforms";
 import { Config, DefaultComponents } from "../Config";
+import type { ComponentFilterConfig } from "../../lib/search-components";
 
 export type Permissions = {
   drag: boolean;
@@ -25,6 +26,18 @@ export type IframeConfig = {
 export type DndConfig = {
   disableAutoScroll?: boolean;
   disableOutlineDrag?: boolean;
+};
+
+/**
+ * Controls the Blocks drawer for this editor instance.
+ *
+ * `include` / `exclude` / `filter` narrow what the drawer *offers*. They never
+ * touch `config.components`, so a page that already contains a hidden component
+ * still renders and edits normally.
+ */
+export type DrawerConfig = ComponentFilterConfig & {
+  /** Show the search box above the component list. Defaults to `true`. */
+  search?: boolean;
 };
 
 export type OnAction<UserData extends Data = Data> = (

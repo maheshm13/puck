@@ -1,0 +1,97 @@
+.BlocksPanel-search {
+  align-items: center;
+  background: var(--puck-color-surface);
+  border: var(--puck-border-width-regular) solid var(--puck-color-border);
+  border-radius: var(--puck-radius-m);
+  display: flex;
+  margin-bottom: var(--puck-space-3);
+  transition: border-color var(--puck-duration-fast) var(--puck-ease-exit);
+}
+
+.BlocksPanel-search:focus-within {
+  border-color: var(--puck-color-border-hover);
+  outline: var(--puck-border-width-focus) solid var(--puck-color-focus-ring);
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .BlocksPanel-search:hover {
+    border-color: var(--puck-color-border-hover);
+    transition: none;
+  }
+}
+
+.BlocksPanel-searchIcon {
+  align-items: center;
+  color: var(--puck-color-text-subtle);
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding-inline-start: var(--puck-space-3);
+  transition: color var(--puck-duration-fast) var(--puck-ease-exit);
+}
+
+.BlocksPanel-search:focus-within .BlocksPanel-searchIcon {
+  color: var(--puck-color-text-secondary);
+  transition: none;
+}
+
+.BlocksPanel-searchInput {
+  background: transparent;
+  border: none;
+  border-radius: var(--puck-radius-m);
+  color: var(--puck-color-text);
+  font-family: inherit;
+  font-size: var(--puck-font-size-xxs);
+  min-width: 0;
+  padding: var(--puck-space-3);
+  width: 100%;
+}
+
+.BlocksPanel-searchInput:focus {
+  outline: 0;
+}
+
+.BlocksPanel-searchClear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--puck-radius-m);
+  color: var(--puck-color-text-subtle);
+  cursor: pointer;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  margin-inline-end: var(--puck-space-2);
+  padding: var(--puck-space-1);
+  transition: color var(--puck-duration-fast) var(--puck-ease-exit);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .BlocksPanel-searchClear:hover {
+    color: var(--puck-color-text);
+    transition: none;
+  }
+}
+
+.BlocksPanel-searchClear:focus-visible {
+  outline: var(--puck-border-width-focus) solid var(--puck-color-focus-ring);
+  outline-offset: var(--puck-border-width-focus);
+}
+
+.BlocksPanel-status {
+  clip: rect(0 0 0 0);
+  clip-path: inset(100%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.BlocksPanel-empty {
+  color: var(--puck-color-text-muted);
+  font-size: var(--puck-font-size-xxs);
+  padding: var(--puck-space-3) var(--puck-space-2);
+  text-align: center;
+}

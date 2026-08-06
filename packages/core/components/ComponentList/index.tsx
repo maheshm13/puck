@@ -11,9 +11,12 @@ const getClassName = getClassNameFactory("ComponentList", styles);
 const ComponentListItem = ({
   name,
   label,
+  subtitle,
 }: {
   name: string;
   label?: string;
+  /** Secondary line under the label, e.g. the category a search result came from. */
+  subtitle?: string;
   index?: number; // TODO deprecate
 }) => {
   const overrides = useAppStore((s) => s.overrides);
@@ -40,6 +43,7 @@ const ComponentListItem = ({
     <Drawer.Item
       label={label}
       name={name}
+      subtitle={subtitle}
       isDragDisabled={!canInsert}
       previewImage={previewImage}
     >

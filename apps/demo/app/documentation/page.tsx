@@ -4,7 +4,7 @@ import styles from "./styles.module.css";
 export const metadata: Metadata = {
   title: "Documentation | Appscrip Page Builder",
   description:
-    "Official docs for appscrip-page-builder-core: previewImage, design fields, field parts, plugin rail, and viewport sync.",
+    "Official docs for appscrip-page-builder-core: previewImage, drawer search, design fields, field parts, plugin rail, and viewport sync.",
 };
 
 const PKG = "appscrip-page-builder-core";
@@ -22,6 +22,7 @@ const tocGroups = [
     label: "Editor UX",
     items: [
       { id: "preview-image", label: "previewImage" },
+      { id: "drawer-search", label: "Drawer search & filtering" },
       { id: "plugin-rail", label: "Plugin icon rail" },
       { id: "viewport-sync", label: "Viewport sync" },
       { id: "field-parts", label: "Field parts" },
@@ -51,6 +52,12 @@ const featureCards = [
     kicker: "Blocks drawer",
     title: "previewImage",
     body: "Single or multi-image previews with a fixed frame and carousel arrows.",
+  },
+  {
+    href: "#drawer-search",
+    kicker: "Blocks drawer",
+    title: "Search & filtering",
+    body: "Find any block by name, keyword, or category — and scope the drawer per editor.",
   },
   {
     href: "#viewport-sync",
@@ -376,6 +383,141 @@ previewImage: [
               <strong>Try it</strong>
               Open the demo editor and hover the info icon on{" "}
               <strong>Hero</strong> — it uses two preview images.
+            </div>
+          </section>
+
+          <section id="drawer-search" className={styles["DocsPage-section"]}>
+            <h2>Drawer search &amp; filtering</h2>
+            <p className={styles["DocsPage-sectionLead"]}>
+              The Blocks panel opens with a search box. Typing switches the list
+              from categories to a ranked flat result list, each result labelled
+              with the category it came from. Clearing restores the categories
+              with your expand / collapse state untouched.
+            </p>
+            <h3>What a query matches</h3>
+            <p>
+              Queries are case-insensitive, split on camelCase, and every word
+              must match — so <code>referral share</code> and{" "}
+              <code>share referral</code> both find{" "}
+              <code>GiveawayShareReferralSection</code>, but{" "}
+              <code>referral checkout</code> finds nothing.
+            </p>
+            <div className={styles["DocsPage-tableWrap"]}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Matched against</th>
+                    <th>Rank</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <code>label</code>
+                    </td>
+                    <td>Highest — exact, then word, then prefix, then partial</td>
+                  </tr>
+                  <tr>
+                    <td>Registered component name</td>
+                    <td>Below the label</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>keywords</code>
+                    </td>
+                    <td>Below the name</td>
+                  </tr>
+                  <tr>
+                    <td>Category title</td>
+                    <td>Lowest — lets you type a category to list its blocks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3>Keywords</h3>
+            <p>
+              Add synonyms your label doesn&apos;t carry, so editors find a block
+              by the word they actually use:
+            </p>
+            <Pre label="Config">{`const Hero: ComponentConfig<HeroProps> = {
+  label: "Hero",
+  keywords: ["banner", "above the fold", "masthead", "cta"],
+  fields: { /* ... */ },
+};`}</Pre>
+            <h3>Per-editor filtering</h3>
+            <p>
+              One merged config can power several editors. The <code>drawer</code>{" "}
+              prop narrows what a given editor <em>offers</em> without touching{" "}
+              <code>config.components</code>, so a page that already contains a
+              hidden block still renders and edits normally.
+            </p>
+            <Pre label="JSX">{`<Puck
+  config={mergedConfig}
+  data={data}
+  drawer={{
+    // Allowlist for a blog-only editor
+    include: ["BlogHero", "BlogList", "AuthorCard"],
+    // Or subtract from everything
+    exclude: ["LegacyBanner"],
+    // Or decide per component
+    filter: (name) => !name.startsWith("Internal"),
+    // Hide the search box entirely
+    search: true,
+  }}
+/>`}</Pre>
+            <div className={styles["DocsPage-tableWrap"]}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th>Behaviour</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <code>include</code>
+                    </td>
+                    <td>Allowlist. Only these components are offered</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>exclude</code>
+                    </td>
+                    <td>
+                      Denylist, applied after <code>include</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>filter</code>
+                    </td>
+                    <td>Predicate, applied last. Memoize it to avoid re-renders</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <code>search</code>
+                    </td>
+                    <td>
+                      Set <code>false</code> to hide the search box. Default{" "}
+                      <code>true</code>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              A category left empty by the filter is hidden, and search only ever
+              searches what the filter allows. This is separate from the{" "}
+              <code>insert</code> permission: a filtered-out block isn&apos;t
+              listed at all, while a block without <code>insert</code> is listed
+              but not draggable.
+            </p>
+            <div className={styles["DocsPage-tip"]}>
+              <strong>Try it</strong>
+              Open the demo editor and type <strong>banner</strong> — it finds{" "}
+              <strong>Hero</strong> through its <code>keywords</code>, not its
+              label.
             </div>
           </section>
 
@@ -726,6 +868,17 @@ import { Render as ServerRender } from "${PKG}/rsc";
 
 // Component config — drawer preview (string | string[])
 previewImage?: string | string[];
+
+// Component config — extra terms for drawer search
+keywords?: string[];
+
+// Per-editor drawer scope (drawer only — config.components is untouched)
+drawer?: {
+  search?: boolean; // default true
+  include?: string[];
+  exclude?: string[];
+  filter?: (componentName: string) => boolean;
+}
 
 // UI — arrow toggles rail; PanelLeft toggles content panel
 ui.pluginRailVisible?: boolean; // default true

@@ -17,6 +17,7 @@ import {
 import type {
   UiState,
   DndConfig,
+  DrawerConfig,
   IframeConfig,
   OnAction,
   Overrides,
@@ -86,6 +87,7 @@ type PuckProps<
   viewports?: Viewports;
   iframe?: IframeConfig;
   dnd?: DndConfig;
+  drawer?: DrawerConfig;
   initialHistory?: InitialHistory;
   metadata?: Metadata;
   dictionary?: Dictionary;

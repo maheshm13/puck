@@ -11,6 +11,7 @@ Track features and notable fixes added to **Appscrip Page Builder** (`appscrip-p
 
 | Date | Feature | Summary | Main paths | Author | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-08-05 | Blocks drawer search + per-editor filtering | Search box above the component list (matches label, name, `keywords`, category); `drawer={{ include, exclude, filter, search }}` on `<Puck>` scopes the drawer without touching `config.components` | `packages/core/lib/search-components.ts`, `lib/use-component-list.tsx`, `Puck/components/Components/`, `Drawer/`, `types/{Config,API}` | — | Additive; results freeze mid-drag so dnd-kit keeps its draggable |
 | 2026-08-03 | Docs UX redesign + feature docs rule | Professional `/documentation` UX; Cursor rule requires docs updates for new features only | `apps/demo/app/documentation/*`, `.cursor/rules/document-new-features.mdc` | — | Bug fixes exempt from docs page |
 | 2026-08-03 | Demo docs refresh | `/documentation` updated for `appscrip-page-builder-core` + latest features | `apps/demo/app/documentation/page.tsx` | — | Package name, viewport sync, parts, multi-preview, rail |
 | 2026-08-03 | Default part icon | Parts without `labelIcon` use Lucide `Component` instead of dashed-square placeholder | `packages/core/components/Puck/components/Fields/index.tsx` | — | Custom `labelIcon` still wins when passed |

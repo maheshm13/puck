@@ -23,6 +23,8 @@ export const Hero: ComponentConfig<{
   };
 }> = {
   label: "Hero",
+  // Extra terms the drawer search matches, on top of the label and name
+  keywords: ["banner", "above the fold", "masthead", "cta"],
   // string | string[] — single URL still works; multiple enables drawer carousel arrows
   previewImage: [
     "https://storage.googleapis.com/trulyfree-staging/FileData/0/0/1785151573496.png",

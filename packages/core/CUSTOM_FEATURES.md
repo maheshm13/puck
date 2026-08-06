@@ -67,6 +67,92 @@ previewImage?: string | string[]; // image URL(s)
 
 ---
 
+## 1b. Blocks drawer search and per-editor filtering
+
+A search box sits above the component list in the **Blocks** panel. Typing switches the panel from category accordions to a ranked flat result list, each result labelled with the category it came from. Clearing the query restores the categories with the editor's expand / collapse state untouched.
+
+### What a query matches
+
+Queries are case-insensitive, split on camelCase, and **every** word must match, so `referral share` and `share referral` both find `GiveawayShareReferralSection` while `referral checkout` finds nothing.
+
+| Matched against | Rank |
+| --- | --- |
+| `label` | Highest — exact, then whole word, then prefix, then partial |
+| Registered component name | Below the label |
+| `keywords` | Below the name |
+| Category title | Lowest — type a category name to list its blocks |
+
+### `keywords`
+
+Add synonyms the label doesn't carry, so editors find a block by the word they actually use:
+
+```ts
+const config: Config = {
+  components: {
+    Hero: {
+      label: "Hero",
+      keywords: ["banner", "above the fold", "masthead", "cta"],
+      fields: {
+        /* ... */
+      },
+      render: (props) => {
+        /* ... */
+      },
+    },
+  },
+};
+```
+
+### Per-editor filtering (`drawer`)
+
+One merged config often powers several editors. The `drawer` prop narrows what a given editor **offers** without touching `config.components`, so a page that already contains a hidden block still renders and edits normally.
+
+```tsx
+<Puck
+  config={mergedConfig}
+  data={data}
+  drawer={{
+    include: ["BlogHero", "BlogList", "AuthorCard"],
+    exclude: ["LegacyBanner"],
+    filter: (name) => !name.startsWith("Internal"),
+    search: true,
+  }}
+/>
+```
+
+| Option | Behavior |
+| --- | --- |
+| `include` | Allowlist. Only these components are offered |
+| `exclude` | Denylist, applied after `include` |
+| `filter` | Predicate, applied last. Memoize it — an inline arrow re-applies on every render |
+| `search` | Set `false` to hide the search box. Default `true` |
+
+A category left empty by the filter is hidden, and search only searches what the filter allows.
+
+### Notes
+
+- Filtering the drawer is **not** the same as the `insert` permission: a filtered-out block isn't listed at all, while a block without `insert` is listed but not draggable.
+- Never narrow `config.components` to achieve this — the canvas and `Render` resolve block types from the same config, so a removed type breaks existing pages.
+- Results are frozen while a drag is in flight, so unmounting a drawer item can't pull the draggable out from under dnd-kit.
+- Search strings go through the dictionary (`drawer-search-*`, `drawer-empty`) and can be translated.
+
+### Types
+
+```ts
+// ComponentConfig
+keywords?: string[];
+
+// PuckProps
+drawer?: {
+  search?: boolean; // default true
+  include?: string[];
+  exclude?: string[];
+  filter?: (componentName: string) => boolean;
+};
+```
+
+---
+
 ## 2. Collapse plugin icon rail (header arrow)
 
 A small arrow in the **header** (over the Blocks / Outline / Audit strip) toggles **only the narrow plugin icon rail**.
@@ -442,6 +528,17 @@ normalizeSurfaceValue(value)
 ```ts
 // Component config — drawer preview (string or string[]; carousel when > 1)
 previewImage?: string | string[];
+
+// Component config — extra terms matched by the drawer search
+keywords?: string[];
+
+// Per-editor drawer scope (drawer only — config.components is untouched)
+drawer?: {
+  search?: boolean; // default true
+  include?: string[];
+  exclude?: string[];
+  filter?: (componentName: string) => boolean;
+}
 
 // Header arrow toggles icon rail; PanelLeft toggles content panel
 ui.pluginRailVisible?: boolean; // default true

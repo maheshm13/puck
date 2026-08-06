@@ -15,6 +15,7 @@ export type LogosProps = {
 };
 
 export const Logos: ComponentConfig<LogosProps> = {
+  keywords: ["brands", "clients", "partners", "social proof"],
   fields: {
     logos: {
       type: "array",

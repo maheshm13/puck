@@ -125,6 +125,32 @@ Hero: {
 }
 ```
 
+### 1b. Blocks drawer search and per-editor filtering
+
+The Blocks panel opens with a search box that matches a component's label, its registered name, its `keywords`, and its category. Add `keywords` for synonyms the label doesn't carry.
+
+The `drawer` prop scopes what a given editor offers without touching `config.components`, so a page containing a hidden block still renders and edits normally.
+
+```tsx
+Hero: {
+  label: "Hero",
+  keywords: ["banner", "above the fold", "masthead"],
+  fields: { /* ... */ },
+  render: (props) => { /* ... */ },
+}
+
+<Puck
+  config={mergedConfig}
+  data={data}
+  drawer={{
+    include: ["BlogHero", "BlogList"], // allowlist for a blog-only editor
+    exclude: ["LegacyBanner"],
+    filter: (name) => !name.startsWith("Internal"),
+    search: true, // set false to hide the search box
+  }}
+/>
+```
+
 ### 2. Collapse plugin icon rail (header arrow)
 
 Header arrow toggles only the narrow Blocks / Outline / Audit **icon rail**. The wider content panel (LAYOUT / component list) stays open; use the header **PanelLeft** icon to hide that.
